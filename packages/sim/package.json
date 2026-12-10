@@ -5,7 +5,9 @@
   "type": "module",
   "license": "MIT",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./transport": "./src/transport-sim.ts",
+    "./channel": "./src/channel.ts"
   },
   "dependencies": {
     "@photon/core": "*",

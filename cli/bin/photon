@@ -1,0 +1,4 @@
+#!/bin/sh
+# PhotonTransfer CLI launcher. Requires Node.js >= 22.18 (runs TypeScript directly).
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+exec node --disable-warning=ExperimentalWarning "$DIR/src/main.ts" "$@"
