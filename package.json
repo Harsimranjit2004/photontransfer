@@ -1,0 +1,38 @@
+{
+  "name": "photontransfer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline optical file transfer over animated QR codes",
+  "license": "MIT",
+  "engines": { "node": ">=22.18" },
+  "workspaces": ["packages/*", "cli", "apps/*"],
+  "bin": { "photon": "cli/bin/photon" },
+  "scripts": {
+    "dev": "npm run dev -w @photon/web",
+    "build": "npm run build -w @photon/web",
+    "preview": "npm run preview -w @photon/web",
+    "typecheck": "tsc -p tsconfig.json --noEmit && npm run typecheck -w @photon/web",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:all": "npm run typecheck && npm run test && npm run build && npm run test:e2e",
+    "fuzz": "node tests/fuzz/run-fuzz.ts",
+    "bench": "node benchmarks/run-all.ts",
+    "bench:smoke": "node benchmarks/run-all.ts --smoke",
+    "vectors": "node scripts/gen-test-vectors.ts",
+    "photon": "node cli/src/main.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.0.0",
+    "fast-check": "^4.11.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2",
+    "prettier": "^3.6.0",
+    "eslint": "^9.30.0",
+    "typescript-eslint": "^8.40.0"
+  }
+}
