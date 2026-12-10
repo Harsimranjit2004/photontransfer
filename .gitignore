@@ -8,3 +8,4 @@ artifacts/tmp/
 *.y4m
 !artifacts/demo/*.y4m
 .vite/
+.cert/

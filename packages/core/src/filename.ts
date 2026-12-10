@@ -46,7 +46,5 @@ export function sanitizeFilename(input: string, maxBytes = MAX_NAME_BYTES): stri
 
 /** Conservative MIME type check; anything unusual becomes application/octet-stream. */
 export function sanitizeMime(input: string): string {
-  return /^[a-zA-Z0-9][a-zA-Z0-9!#$&^_.+-]{0,40}\/[a-zA-Z0-9][a-zA-Z0-9!#$&^_.+-]{0,40}$/.test(input)
-    ? input.toLowerCase()
-    : "application/octet-stream";
+  return /^[a-zA-Z0-9][a-zA-Z0-9!#$&^_.+-]{0,40}\/[a-zA-Z0-9][a-zA-Z0-9!#$&^_.+-]{0,40}$/.test(input) ? input.toLowerCase() : "application/octet-stream";
 }

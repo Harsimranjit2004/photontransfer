@@ -31,7 +31,11 @@ export function parseY4m(buf: Uint8Array): Y4mInfo {
   if (nl < 0 || nl > 256) throw new Error("not a Y4M file");
   const header = new TextDecoder().decode(buf.subarray(0, nl));
   if (!header.startsWith("YUV4MPEG2")) throw new Error("not a Y4M file");
-  const num = (k: string): string | undefined => header.split(" ").find((t) => t.startsWith(k))?.slice(1);
+  const num = (k: string): string | undefined =>
+    header
+      .split(" ")
+      .find((t) => t.startsWith(k))
+      ?.slice(1);
   const width = Number(num("W"));
   const height = Number(num("H"));
   const [fn, fd] = (num("F") ?? "30:1").split(":").map(Number);

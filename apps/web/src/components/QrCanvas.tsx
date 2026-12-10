@@ -40,5 +40,16 @@ export function QrCanvas({ modules, size, box, label }: Props) {
     ctx.drawImage(s, 0, 0, px, px);
   }, [modules, size, total, px]);
 
-  return <canvas ref={ref} width={px} height={px} style={{ width: px / dpr, height: px / dpr }} role="img" aria-label={label ?? "Animated QR code transmission"} data-testid="qr-canvas" data-scale={scale} />;
+  return (
+    <canvas
+      ref={ref}
+      width={px}
+      height={px}
+      style={{ width: px / dpr, height: px / dpr }}
+      role="img"
+      aria-label={label ?? "Animated QR code transmission"}
+      data-testid="qr-canvas"
+      data-scale={scale}
+    />
+  );
 }

@@ -51,7 +51,11 @@ export async function runTransportTrial(spec: TransportTrialSpec): Promise<Trans
     encodeMs += t1 - t0;
     decodeMs += performance.now() - t1;
   }
-  if (!receiver.assembled) for (const p of channel.flush()) receiver.push(p), delivered++;
+  if (!receiver.assembled)
+    for (const p of channel.flush()) {
+      receiver.push(p);
+      delivered++;
+    }
   const st = receiver.status;
   const K = sender.plan.totalSymbols;
   const used = st.packets.useful + st.packets.redundant + st.packets.duplicate;

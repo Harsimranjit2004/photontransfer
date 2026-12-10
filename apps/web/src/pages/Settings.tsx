@@ -69,7 +69,13 @@ export function SettingsPage() {
           </label>
           <label className="field">
             Frames missed, for time estimates (%)
-            <input type="number" min={0} max={90} value={Math.round(s.assumedLoss * 100)} onChange={(e) => updateSettings({ assumedLoss: Math.max(0, Math.min(0.9, Number(e.target.value) / 100)) })} />
+            <input
+              type="number"
+              min={0}
+              max={90}
+              value={Math.round(s.assumedLoss * 100)}
+              onChange={(e) => updateSettings({ assumedLoss: Math.max(0, Math.min(0.9, Number(e.target.value) / 100)) })}
+            />
           </label>
           <label className="field">
             File description repeats every (frames)
@@ -93,12 +99,23 @@ export function SettingsPage() {
         {history.length > 0 && (
           <div className="table-wrap">
             <table>
-              <thead><tr><th>When</th><th>Direction</th><th>File</th><th className="num">Size</th><th className="num">Time</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>Direction</th>
+                  <th>File</th>
+                  <th className="num">Size</th>
+                  <th className="num">Time</th>
+                </tr>
+              </thead>
               <tbody>
                 {history.map((h, i) => (
                   <tr key={i}>
                     <td>{new Date(h.when).toLocaleString()}</td>
-                    <td>{h.direction}{h.verified ? " (verified)" : ""}</td>
+                    <td>
+                      {h.direction}
+                      {h.verified ? " (verified)" : ""}
+                    </td>
                     <td style={{ overflowWrap: "anywhere" }}>{h.name}</td>
                     <td className="num">{formatBytes(h.bytes)}</td>
                     <td className="num">{formatDuration(h.seconds)}</td>
@@ -109,25 +126,62 @@ export function SettingsPage() {
           </div>
         )}
         <div className="row">
-          <button className="btn" onClick={() => { clearHistory(); setHistory([]); setMsg("Transfer history cleared."); }} data-testid="clear-history">Clear history</button>
-          <span className="small muted">{history.length} entr{history.length === 1 ? "y" : "ies"} stored. Received files are held in memory only and are discarded when you leave the page.</span>
+          <button
+            className="btn"
+            onClick={() => {
+              clearHistory();
+              setHistory([]);
+              setMsg("Transfer history cleared.");
+            }}
+            data-testid="clear-history"
+          >
+            Clear history
+          </button>
+          <span className="small muted">
+            {history.length} entr{history.length === 1 ? "y" : "ies"} stored. Received files are held in memory only and are discarded when you leave the page.
+          </span>
         </div>
       </section>
 
       <section className="panel stack">
         <h3>Offline use</h3>
-        <p className="small"><span className={`badge ${offline === "ready" ? "ok" : offline === "installing" ? "warn" : ""}`}>{OFFLINE_TEXT[offline]}</span></p>
+        <p className="small">
+          <span className={`badge ${offline === "ready" ? "ok" : offline === "installing" ? "warn" : ""}`}>{OFFLINE_TEXT[offline]}</span>
+        </p>
         <p className="small muted">
-          To install: in Chrome or Edge use the install icon in the address bar; on iPhone or iPad use Share, then Add to Home Screen; on
-          Android use the browser menu, then Install app. After that the app opens with no connection.
+          To install: in Chrome or Edge use the install icon in the address bar; on iPhone or iPad use Share, then Add to Home Screen; on Android use the
+          browser menu, then Install app. After that the app opens with no connection.
         </p>
         <div className="row">
-          <button className="btn" onClick={async () => { await clearOfflineCache(); setMsg("Offline copy removed. Reload while online to download it again."); }}>Remove offline copy</button>
-          <button className="btn quiet" onClick={() => { resetSettings(); setMsg("Settings restored to defaults."); }} data-testid="reset-settings">Restore default settings</button>
+          <button
+            className="btn"
+            onClick={async () => {
+              await clearOfflineCache();
+              setMsg("Offline copy removed. Reload while online to download it again.");
+            }}
+          >
+            Remove offline copy
+          </button>
+          <button
+            className="btn quiet"
+            onClick={() => {
+              resetSettings();
+              setMsg("Settings restored to defaults.");
+            }}
+            data-testid="reset-settings"
+          >
+            Restore default settings
+          </button>
         </div>
       </section>
-      {msg && <p className="note ok" role="status">{msg}</p>}
-      <p className="small muted mono">Defaults: profile {DEFAULTS.profile}, transport {DEFAULTS.transport}, block {DEFAULTS.maxBlockSymbols}.</p>
+      {msg && (
+        <p className="note ok" role="status">
+          {msg}
+        </p>
+      )}
+      <p className="small muted mono">
+        Defaults: profile {DEFAULTS.profile}, transport {DEFAULTS.transport}, block {DEFAULTS.maxBlockSymbols}.
+      </p>
     </div>
   );
 }

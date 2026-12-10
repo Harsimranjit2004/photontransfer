@@ -45,7 +45,9 @@ export function hasFfmpeg(): boolean {
 export function* imagesFrom(path: string): Generator<RgbaImage> {
   if (!existsSync(path)) throw new Error(`no such file or directory: ${path}`);
   if (statSync(path).isDirectory()) {
-    const files = readdirSync(path).filter((f) => f.toLowerCase().endsWith(".png")).sort();
+    const files = readdirSync(path)
+      .filter((f) => f.toLowerCase().endsWith(".png"))
+      .sort();
     if (files.length === 0) throw new Error(`no PNG frames found in ${path}`);
     for (const f of files) yield decodePng(readFileSync(join(path, f)));
     return;

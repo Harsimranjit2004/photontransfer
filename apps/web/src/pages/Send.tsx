@@ -77,28 +77,47 @@ export function Send() {
     const token = ++prepareToken.current;
     setPhase("preparing");
     setError(null);
-    const t = setTimeout(async () => {
-      const payload = await Promise.all(files.map(async (p) => ({ name: p.file.name, mime: p.file.type || "application/octet-stream", bytes: await p.file.arrayBuffer() })));
-      if (token !== prepareToken.current) return;
-      const req: SenderRequest = {
-        type: "prepare",
-        files: payload,
-        options: {
-          transport: settings.transport,
-          version: optics.version,
-          ecc: optics.ecc,
-          encoding: optics.encoding,
-          maxBlockSymbols: settings.maxBlockSymbols,
-          compression: settings.compression,
-          manifestInterval: settings.manifestInterval,
-          password: password || undefined,
-        },
-      };
-      worker.current?.postMessage(req, payload.map((p) => p.bytes));
-    }, password ? 450 : 60);
+    const t = setTimeout(
+      async () => {
+        const payload = await Promise.all(
+          files.map(async (p) => ({ name: p.file.name, mime: p.file.type || "application/octet-stream", bytes: await p.file.arrayBuffer() })),
+        );
+        if (token !== prepareToken.current) return;
+        const req: SenderRequest = {
+          type: "prepare",
+          files: payload,
+          options: {
+            transport: settings.transport,
+            version: optics.version,
+            ecc: optics.ecc,
+            encoding: optics.encoding,
+            maxBlockSymbols: settings.maxBlockSymbols,
+            compression: settings.compression,
+            manifestInterval: settings.manifestInterval,
+            password: password || undefined,
+          },
+        };
+        worker.current?.postMessage(
+          req,
+          payload.map((p) => p.bytes),
+        );
+      },
+      password ? 450 : 60,
+    );
     return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [files, password, settings.transport, optics.version, optics.ecc, optics.encoding, settings.maxBlockSymbols, settings.compression, settings.manifestInterval, tooLarge, configProblem]);
+  }, [
+    files,
+    password,
+    settings.transport,
+    optics.version,
+    optics.ecc,
+    optics.encoding,
+    settings.maxBlockSymbols,
+    settings.compression,
+    settings.manifestInterval,
+    tooLarge,
+    configProblem,
+  ]);
 
   // Size the code to the space available.
   useEffect(() => {
@@ -162,7 +181,10 @@ export function Send() {
   const wake = useRef<{ release: () => Promise<void> } | null>(null);
   const holdWake = async (on: boolean): Promise<void> => {
     try {
-      if (on && "wakeLock" in navigator) wake.current = await (navigator as Navigator & { wakeLock: { request: (t: string) => Promise<{ release: () => Promise<void> }> } }).wakeLock.request("screen");
+      if (on && "wakeLock" in navigator)
+        wake.current = await (navigator as Navigator & { wakeLock: { request: (t: string) => Promise<{ release: () => Promise<void> }> } }).wakeLock.request(
+          "screen",
+        );
       else if (!on) await wake.current?.release();
     } catch {
       /* wake lock is best-effort */
@@ -201,7 +223,6 @@ export function Send() {
   // Optional automatic stop after a configured amount of redundancy.
   useEffect(() => {
     if (phase === "sending" && info && settings.autoStopPasses > 0 && sent >= info.framesForOnePass * settings.autoStopPasses) stop();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sent]);
 
   const toggleFs = (): void => {
@@ -229,25 +250,41 @@ export function Send() {
       <div className="stack">
         <div className="row">
           <h2 className="grow">Transmitting {info.name}</h2>
-          <span className={`badge ${phase === "sending" ? "beam" : "warn"}`} data-testid="send-state">{phase === "sending" ? "LIVE" : "PAUSED"}</span>
+          <span className={`badge ${phase === "sending" ? "beam" : "warn"}`} data-testid="send-state">
+            {phase === "sending" ? "LIVE" : "PAUSED"}
+          </span>
         </div>
         <div className="send-layout">
           <div ref={stage} className={`stage ${fs ? "fs" : ""}`} data-testid="stage">
             <QrCanvas modules={frame?.modules ?? null} size={info.modules} box={box} />
             <div className="fs-bar">
-              <button className="btn" onClick={toggleFs}>{fs ? "Exit full screen" : "Full screen"}</button>
-              {fs && <button className="btn" onClick={phase === "sending" ? pause : resume}>{phase === "sending" ? "Pause" : "Resume"}</button>}
+              <button className="btn" onClick={toggleFs}>
+                {fs ? "Exit full screen" : "Full screen"}
+              </button>
+              {fs && (
+                <button className="btn" onClick={phase === "sending" ? pause : resume}>
+                  {phase === "sending" ? "Pause" : "Resume"}
+                </button>
+              )}
             </div>
           </div>
           <div className="stack">
             <div className="row">
               {phase === "sending" ? (
-                <button className="btn ink grow" onClick={pause}>Pause</button>
+                <button className="btn ink grow" onClick={pause}>
+                  Pause
+                </button>
               ) : (
-                <button className="btn primary grow" onClick={resume}>Resume</button>
+                <button className="btn primary grow" onClick={resume}>
+                  Resume
+                </button>
               )}
-              <button className="btn grow" onClick={() => stop()}>Stop</button>
-              <button className="btn quiet" onClick={toggleFs}>Full screen</button>
+              <button className="btn grow" onClick={() => stop()}>
+                Stop
+              </button>
+              <button className="btn quiet" onClick={toggleFs}>
+                Full screen
+              </button>
             </div>
             <div className="stack sm">
               <div className="row small">
@@ -258,8 +295,8 @@ export function Send() {
               </div>
               <Meter value={passProgress} kind="est" label="Estimated share of the file shown at least once" />
               <p className="small muted">
-                This is what the screen has shown, not what the receiver has captured. The sender has no way to see the receiver:
-                watch the receiving device and stop here when it reports a verified file.
+                This is what the screen has shown, not what the receiver has captured. The sender has no way to see the receiver: watch the receiving device and
+                stop here when it reports a verified file.
               </p>
             </div>
             <dl className="stats">
@@ -322,16 +359,25 @@ export function Send() {
         />
         <strong>Drop files here, or choose them</strong>
         <span className="muted small">Any file type. Several files are sent together as one ZIP. Limit {settings.maxSendMiB} MiB (change in Settings).</span>
-        <span className="btn" aria-hidden="true">Choose files</span>
+        <span className="btn" aria-hidden="true">
+          Choose files
+        </span>
       </label>
 
       {files.length > 0 && (
         <ul className="plain filelist" aria-label="Selected files">
           {files.map((p, i) => (
             <li key={`${p.file.name}-${i}`}>
-              <span className="name" title={p.file.name}>{p.file.name}</span>
+              <span className="name" title={p.file.name}>
+                {p.file.name}
+              </span>
               <span className="mono small muted">{formatBytes(p.file.size)}</span>
-              <button className="btn quiet" style={{ minHeight: 32, padding: "2px 10px" }} onClick={() => setFiles((cur) => cur.filter((_, j) => j !== i))} aria-label={`Remove ${p.file.name}`}>
+              <button
+                className="btn quiet"
+                style={{ minHeight: 32, padding: "2px 10px" }}
+                onClick={() => setFiles((cur) => cur.filter((_, j) => j !== i))}
+                aria-label={`Remove ${p.file.name}`}
+              >
                 Remove
               </button>
             </li>
@@ -339,25 +385,40 @@ export function Send() {
         </ul>
       )}
 
-      {tooLarge && <p className="note bad" role="alert">These files total {formatBytes(totalBytes)}, above the {settings.maxSendMiB} MiB limit. Optical transfer of large files takes a very long time; raise the limit in Settings if you really want to.</p>}
-      {error && <p className="note bad" role="alert">{error}</p>}
+      {tooLarge && (
+        <p className="note bad" role="alert">
+          These files total {formatBytes(totalBytes)}, above the {settings.maxSendMiB} MiB limit. Optical transfer of large files takes a very long time; raise
+          the limit in Settings if you really want to.
+        </p>
+      )}
+      {error && (
+        <p className="note bad" role="alert">
+          {error}
+        </p>
+      )}
 
       <fieldset className="stack sm" style={{ border: 0, padding: 0, margin: 0 }}>
-        <legend className="eyebrow" style={{ padding: 0, marginBottom: 8 }}>Transmission profile</legend>
+        <legend className="eyebrow" style={{ padding: 0, marginBottom: 8 }}>
+          Transmission profile
+        </legend>
         <div className="profiles">
           {(Object.values(PROFILES) as Profile[]).map((p) => (
             <label key={p.id} className="profile">
               <input type="radio" name="profile" checked={settings.profile === p.id} onChange={() => updateSettings({ profile: p.id })} />
               <b>{p.label}</b>
               <span>{p.description}</span>
-              <code>QR {p.version}-{p.ecc} / {p.fps} fps / {formatRate(symbolSizeFor(p.version, p.ecc, p.encoding) * p.fps)} max</code>
+              <code>
+                QR {p.version}-{p.ecc} / {p.fps} fps / {formatRate(symbolSizeFor(p.version, p.ecc, p.encoding) * p.fps)} max
+              </code>
             </label>
           ))}
           <label className="profile">
             <input type="radio" name="profile" checked={settings.profile === "custom"} onChange={() => updateSettings({ profile: "custom" })} />
             <b>Experimental</b>
             <span>Set every parameter yourself. For testing and research.</span>
-            <code>QR {settings.version}-{settings.ecc} / {settings.fps} fps</code>
+            <code>
+              QR {settings.version}-{settings.ecc} / {settings.fps} fps
+            </code>
           </label>
         </div>
       </fieldset>
@@ -365,7 +426,14 @@ export function Send() {
       <div className="grid2">
         <label className="field">
           Password (optional)
-          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" data-testid="password" placeholder="Leave empty to send unencrypted" />
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="new-password"
+            data-testid="password"
+            placeholder="Leave empty to send unencrypted"
+          />
           <span className="hint">Encrypts the file and its name with AES-256-GCM. Tell the receiver the password some other way.</span>
         </label>
         <div className="stack sm">
@@ -419,7 +487,14 @@ export function Send() {
           </label>
           <label className="field">
             Block size (symbols)
-            <input type="number" min={16} max={8192} step={16} value={settings.maxBlockSymbols} onChange={(e) => updateSettings({ maxBlockSymbols: Math.max(1, Math.min(8192, Number(e.target.value) || 1024)) })} />
+            <input
+              type="number"
+              min={16}
+              max={8192}
+              step={16}
+              value={settings.maxBlockSymbols}
+              onChange={(e) => updateSettings({ maxBlockSymbols: Math.max(1, Math.min(8192, Number(e.target.value) || 1024)) })}
+            />
             <span className="hint">Larger blocks cost more memory and CPU on the receiver.</span>
           </label>
           <label className="field">
@@ -440,14 +515,20 @@ export function Send() {
             </select>
           </label>
         </div>
-        {configProblem && <p className="note bad" role="alert" style={{ marginTop: 12 }}>{configProblem}</p>}
+        {configProblem && (
+          <p className="note bad" role="alert" style={{ marginTop: 12 }}>
+            {configProblem}
+          </p>
+        )}
       </details>
 
       <div className="panel strong stack" aria-live="polite">
         {files.length === 0 ? (
           <p className="muted">Select a file to see its transfer estimate.</p>
         ) : phase === "preparing" || !info ? (
-          <p className="muted" data-testid="preparing">{configProblem || tooLarge ? "Fix the problem above to continue." : "Analysing the file..."}</p>
+          <p className="muted" data-testid="preparing">
+            {configProblem || tooLarge ? "Fix the problem above to continue." : "Analysing the file..."}
+          </p>
         ) : (
           <>
             <dl className="stats" data-testid="send-summary">
@@ -458,7 +539,9 @@ export function Send() {
               <Stat label="Encryption" value={info.encrypted ? "AES-256-GCM" : "None"} />
             </dl>
             <p className="small muted">
-              {info.compressed ? `DEFLATE reduced the payload from ${formatBytes(info.originalBytes)} to ${formatBytes(info.transferBytes)}.` : `Compression not used: ${info.compressionReason}.`}{" "}
+              {info.compressed
+                ? `DEFLATE reduced the payload from ${formatBytes(info.originalBytes)} to ${formatBytes(info.transferBytes)}.`
+                : `Compression not used: ${info.compressionReason}.`}{" "}
               {info.bundle && "The selected files were bundled into one ZIP archive. "}
               Prepared in {info.prepareMs.toFixed(0)} ms.
             </p>
@@ -466,7 +549,8 @@ export function Send() {
               <p>
                 <strong>Estimated time: {formatRough(est.typical)}</strong>{" "}
                 <span className="muted small">
-                  (at least {formatDuration(est.ideal)} if the camera catches every frame; the estimate assumes {Math.round(settings.assumedLoss * 100)}% of frames are missed, at {optics.fps} fps and {symbolSize} bytes per frame. Real conditions vary.)
+                  (at least {formatDuration(est.ideal)} if the camera catches every frame; the estimate assumes {Math.round(settings.assumedLoss * 100)}% of
+                  frames are missed, at {optics.fps} fps and {symbolSize} bytes per frame. Real conditions vary.)
                 </span>
               </p>
             )}
@@ -477,7 +561,14 @@ export function Send() {
             Start transmission
           </button>
           {files.length > 0 && (
-            <button className="btn quiet" onClick={() => { setFiles([]); setInfo(null); setPhase("pick"); }}>
+            <button
+              className="btn quiet"
+              onClick={() => {
+                setFiles([]);
+                setInfo(null);
+                setPhase("pick");
+              }}
+            >
               Clear
             </button>
           )}

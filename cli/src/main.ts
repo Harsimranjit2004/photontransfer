@@ -32,16 +32,7 @@ import {
   type FrameEncoding,
   type FrameOptions,
 } from "@photon/qr";
-import {
-  describeLoss,
-  encodeGrayPng,
-  IDEAL_POSE,
-  runOpticalTrial,
-  runTransportTrial,
-  y4mFrame,
-  y4mHeader,
-  type LossSpec,
-} from "@photon/sim";
+import { describeLoss, encodeGrayPng, IDEAL_POSE, runOpticalTrial, runTransportTrial, y4mFrame, y4mHeader, type LossSpec } from "@photon/sim";
 import { hasFfmpeg, imagesFrom, isPacketStream, readPacketStream, writePacketStream } from "./io.ts";
 
 const HELP = `photon - offline optical file transfer over animated QR codes
@@ -69,6 +60,7 @@ Transmission options (encode, render, simulate)
   --session <hex>            Fixed session id (reproducible output)
   --frames <n>               Frames to emit (default: one pass plus 30% repair)
   --scale <px>               Pixels per QR module when rendering (default 4)
+  --canvas <WxH>             Centre the code on a white video canvas of this size (video output)
 
 Simulation options
   --size <bytes>  --loss <0-1>  --burst <frames>  --trials <n>  --seed <n>  --budget <x>
@@ -97,6 +89,7 @@ const { values: opt, positionals } = parseArgs({
     session: { type: "string" },
     frames: { type: "string" },
     scale: { type: "string" },
+    canvas: { type: "string" },
     size: { type: "string" },
     loss: { type: "string" },
     burst: { type: "string" },
@@ -174,9 +167,20 @@ function needFile(i: number, what: string): string {
 
 function mime(name: string): string {
   const m: Record<string, string> = {
-    ".pdf": "application/pdf", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".txt": "text/plain",
-    ".json": "application/json", ".csv": "text/csv", ".zip": "application/zip", ".mp4": "video/mp4", ".mp3": "audio/mpeg",
-    ".html": "text/html", ".md": "text/markdown", ".wav": "audio/wav", ".gif": "image/gif",
+    ".pdf": "application/pdf",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".txt": "text/plain",
+    ".json": "application/json",
+    ".csv": "text/csv",
+    ".zip": "application/zip",
+    ".mp4": "video/mp4",
+    ".mp3": "audio/mpeg",
+    ".html": "text/html",
+    ".md": "text/markdown",
+    ".wav": "audio/wav",
+    ".gif": "image/gif",
   };
   return m[extname(name).toLowerCase()] ?? "application/octet-stream";
 }
@@ -242,15 +246,25 @@ async function cmdRender(): Promise<void> {
   let format: string;
   if (ext === ".y4m" || ext === ".mp4" || ext === ".webm") {
     guardOutput(out);
-    const side = first.width + (first.width % 2);
+    let W = first.width + (first.width % 2);
+    let H = W;
+    if (opt.canvas) {
+      const m = /^(\d+)x(\d+)$/.exec(opt.canvas);
+      if (!m) throw new UsageError("--canvas must look like 1280x720");
+      W = Number(m[1]) + (Number(m[1]) % 2);
+      H = Number(m[2]) + (Number(m[2]) % 2);
+      if (first.width > W || first.width > H) throw new UsageError(`the code is ${first.width}px wide and does not fit a ${opt.canvas} canvas; lower --scale`);
+    }
+    const ox = Math.floor((W - first.width) / 2);
+    const oy = Math.floor((H - first.height) / 2);
     const pad = (img: ReturnType<typeof image>) => {
-      if (img.width === side) return img;
-      const data = new Uint8Array(side * side).fill(255);
-      for (let y = 0; y < img.height; y++) data.set(img.data.subarray(y * img.width, (y + 1) * img.width), y * side);
-      return { width: side, height: side, data };
+      if (img.width === W && img.height === H) return img;
+      const data = new Uint8Array(W * H).fill(255);
+      for (let y = 0; y < img.height; y++) data.set(img.data.subarray(y * img.width, (y + 1) * img.width), (y + oy) * W + ox);
+      return { width: W, height: H, data };
     };
     const y4mPath = ext === ".y4m" ? out : out + ".tmp.y4m";
-    const parts: Uint8Array[] = [y4mHeader(side, side, cfg.fps)];
+    const parts: Uint8Array[] = [y4mHeader(W, H, cfg.fps)];
     for (let n = 0; n < frames; n++) parts.push(y4mFrame(pad(image(n))));
     writeFileSync(y4mPath, Buffer.concat(parts));
     format = "y4m";
@@ -269,7 +283,14 @@ async function cmdRender(): Promise<void> {
     format = "png";
   }
   const ms = performance.now() - t0;
-  const info = { ...senderSummary(sender, cfg, frames), output: out, format, pixels: first.width, renderMs: +ms.toFixed(0), framesPerSecondRendered: +((frames / ms) * 1000).toFixed(1) };
+  const info = {
+    ...senderSummary(sender, cfg, frames),
+    output: out,
+    format,
+    pixels: first.width,
+    renderMs: +ms.toFixed(0),
+    framesPerSecondRendered: +((frames / ms) * 1000).toFixed(1),
+  };
   emit(`Rendered ${frames} frames (${first.width}px, QR ${info.qr}, ${format}) to ${out} in ${info.renderMs} ms`, info);
 }
 
@@ -282,14 +303,16 @@ async function cmdDecode(): Promise<void> {
   let images = 0;
   let decodedImages = 0;
   const t0 = performance.now();
-  const direct = !existsSync(input) ? null : (() => {
-    try {
-      const b = readFileSync(input);
-      return isPacketStream(b) ? b : null;
-    } catch {
-      return null;
-    }
-  })();
+  const direct = !existsSync(input)
+    ? null
+    : (() => {
+        try {
+          const b = readFileSync(input);
+          return isPacketStream(b) ? b : null;
+        } catch {
+          return null;
+        }
+      })();
   if (direct) {
     for (const p of readPacketStream(direct)) {
       receiver.push(p);
@@ -305,7 +328,14 @@ async function cmdDecode(): Promise<void> {
     }
   }
   const st = receiver.status;
-  const stats = { images, decodedImages, packets: st.packets, rejectedBy: st.rejectedBy, symbols: `${st.symbolsRecovered}/${st.totalSymbols}`, blocks: `${st.blocksDone}/${st.blocksTotal}` };
+  const stats = {
+    images,
+    decodedImages,
+    packets: st.packets,
+    rejectedBy: st.rejectedBy,
+    symbols: `${st.symbolsRecovered}/${st.totalSymbols}`,
+    blocks: `${st.blocksDone}/${st.blocksTotal}`,
+  };
   if (!receiver.assembled) {
     emit(`Incomplete: recovered ${stats.symbols} symbols (${stats.blocks} blocks). No file was written.`, { success: false, state: st.state, ...stats });
     process.exitCode = 2;
@@ -327,7 +357,15 @@ async function cmdDecode(): Promise<void> {
     for (let i = 1; existsSync(target); i++) target = join(outDir, `${file.name.slice(0, file.name.length - ext.length)} (${i})${ext}`);
   }
   writeFileSync(target, file.bytes);
-  const info = { success: true, verified: true, output: target, bytes: file.bytes.length, sha256: toHex(file.sha256), ms: +(performance.now() - t0).toFixed(0), ...stats };
+  const info = {
+    success: true,
+    verified: true,
+    output: target,
+    bytes: file.bytes.length,
+    sha256: toHex(file.sha256),
+    ms: +(performance.now() - t0).toFixed(0),
+    ...stats,
+  };
   emit(`Verified (SHA-256 ${info.sha256.slice(0, 16)}...) and wrote ${info.bytes} bytes to ${target}`, info);
 }
 
@@ -347,7 +385,18 @@ function cmdInspect(): void {
   }
   const limit = int("frames", packets.length > 1 ? 12 : 1);
   const out = packets.slice(0, limit).map((p) => describePacket(p));
-  emit(out.map((d, i) => `#${i} ` + Object.entries(d).map(([k, v]) => `${k}=${typeof v === "object" ? JSON.stringify(v) : v}`).join(" ")).join("\n") + (packets.length > limit ? `\n... ${packets.length - limit} more (use --frames)` : ""), packets.length === 1 ? out[0] : { count: packets.length, packets: out });
+  emit(
+    out
+      .map(
+        (d, i) =>
+          `#${i} ` +
+          Object.entries(d)
+            .map(([k, v]) => `${k}=${typeof v === "object" ? JSON.stringify(v) : v}`)
+            .join(" "),
+      )
+      .join("\n") + (packets.length > limit ? `\n... ${packets.length - limit} more (use --frames)` : ""),
+    packets.length === 1 ? out[0] : { count: packets.length, packets: out },
+  );
 }
 
 function quantile(sorted: number[], q: number): number {
@@ -371,39 +420,82 @@ async function cmdSimulate(): Promise<void> {
   if (opt.optical) {
     const results = [];
     for (let i = 0; i < trials; i++) {
-      results.push(await runOpticalTrial({
-        file,
-        sender: { ...cfg.sender, name: "sim.bin" },
-        display: { fps: cfg.fps, scale: int("scale", 4), frame: cfg.frame },
-        camera: { width: 1280, height: 720, fps: 30, exposureMs: 8, readoutMs: 16, phase: ((seed + i) * 0.37) % 1, pose: { ...IDEAL_POSE, rotation: 2, yaw: 6, pitch: 3 }, impairments: { blurSigma: 0.6, noiseSigma: 4, jpegQuality: 90 } },
-        decoder: DEFAULT_DECODER,
-        seed: seed + i,
-        maxSeconds: Math.max(20, (file.length / 2000) * budget),
-      }));
+      results.push(
+        await runOpticalTrial({
+          file,
+          sender: { ...cfg.sender, name: "sim.bin" },
+          display: { fps: cfg.fps, scale: int("scale", 4), frame: cfg.frame },
+          camera: {
+            width: 1280,
+            height: 720,
+            fps: 30,
+            exposureMs: 8,
+            readoutMs: 16,
+            phase: ((seed + i) * 0.37) % 1,
+            pose: { ...IDEAL_POSE, rotation: 2, yaw: 6, pitch: 3 },
+            impairments: { blurSigma: 0.6, noiseSigma: 4, jpegQuality: 90 },
+          },
+          decoder: DEFAULT_DECODER,
+          seed: seed + i,
+          maxSeconds: Math.max(20, (file.length / 2000) * budget),
+        }),
+      );
     }
     const ok = results.filter((r) => r.success);
     const g = ok.map((r) => r.goodputBps).sort((a, b) => a - b);
-    const info = { kind: "optical-simulation", note: "simulated camera, real QR encode/decode; not a physical measurement", fileBytes: file.length, qr: `${cfg.frame.version}-${cfg.frame.ecc}`, fps: cfg.fps, trials, successes: ok.length, goodputBytesPerSecond: { median: Math.round(quantile(g, 0.5)), p10: Math.round(quantile(g, 0.1)), p90: Math.round(quantile(g, 0.9)) }, decodeRate: +(results.reduce((a, r) => a + r.decodeRate, 0) / results.length).toFixed(3), results };
-    emit(`Optical simulation (not a physical measurement): ${ok.length}/${trials} verified, median goodput ${info.goodputBytesPerSecond.median} B/s, frame decode rate ${info.decodeRate}`, info);
+    const info = {
+      kind: "optical-simulation",
+      note: "simulated camera, real QR encode/decode; not a physical measurement",
+      fileBytes: file.length,
+      qr: `${cfg.frame.version}-${cfg.frame.ecc}`,
+      fps: cfg.fps,
+      trials,
+      successes: ok.length,
+      goodputBytesPerSecond: { median: Math.round(quantile(g, 0.5)), p10: Math.round(quantile(g, 0.1)), p90: Math.round(quantile(g, 0.9)) },
+      decodeRate: +(results.reduce((a, r) => a + r.decodeRate, 0) / results.length).toFixed(3),
+      results,
+    };
+    emit(
+      `Optical simulation (not a physical measurement): ${ok.length}/${trials} verified, median goodput ${info.goodputBytesPerSecond.median} B/s, frame decode rate ${info.decodeRate}`,
+      info,
+    );
     return;
   }
   const results = [];
   for (let i = 0; i < trials; i++) {
     const probe = await createSender(file, { ...cfg.sender, name: "sim.bin", sessionId: 1 });
-    results.push(await runTransportTrial({
-      file,
-      sender: { ...cfg.sender, name: "sim.bin", sessionId: (seed * 7919 + i) >>> 0 },
-      channel: { loss },
-      seed: seed + i,
-      maxFrames: Math.ceil(probe.framesForOnePass * budget) + 8,
-      ltDecoder: (opt["lt-decoder"] as "gauss" | "peel") ?? "gauss",
-    }));
+    results.push(
+      await runTransportTrial({
+        file,
+        sender: { ...cfg.sender, name: "sim.bin", sessionId: (seed * 7919 + i) >>> 0 },
+        channel: { loss },
+        seed: seed + i,
+        maxFrames: Math.ceil(probe.framesForOnePass * budget) + 8,
+        ltDecoder: (opt["lt-decoder"] as "gauss" | "peel") ?? "gauss",
+      }),
+    );
   }
   const ok = results.filter((r) => r.success);
   const fps = ok.map((r) => r.framesPerSymbol).sort((a, b) => a - b);
   const ov = ok.map((r) => r.receptionOverhead).sort((a, b) => a - b);
-  const info = { kind: "transport-simulation", fileBytes: file.length, transport: cfg.sender.transport, symbolSize: cfg.sender.symbolSize, loss: describeLoss(loss), budgetPasses: budget, trials, successes: ok.length, successRate: ok.length / trials, framesPerSourceSymbol: { median: +quantile(fps, 0.5).toFixed(3), p90: +quantile(fps, 0.9).toFixed(3) }, receptionOverhead: { median: +quantile(ov, 0.5).toFixed(4), p90: +quantile(ov, 0.9).toFixed(4) }, results };
-  emit(`Transport simulation: ${info.transport}, loss ${info.loss}: ${ok.length}/${trials} verified within ${budget}x budget; median ${info.framesPerSourceSymbol.median} frames per source symbol, reception overhead ${(info.receptionOverhead.median * 100).toFixed(2)}%`, info);
+  const info = {
+    kind: "transport-simulation",
+    fileBytes: file.length,
+    transport: cfg.sender.transport,
+    symbolSize: cfg.sender.symbolSize,
+    loss: describeLoss(loss),
+    budgetPasses: budget,
+    trials,
+    successes: ok.length,
+    successRate: ok.length / trials,
+    framesPerSourceSymbol: { median: +quantile(fps, 0.5).toFixed(3), p90: +quantile(fps, 0.9).toFixed(3) },
+    receptionOverhead: { median: +quantile(ov, 0.5).toFixed(4), p90: +quantile(ov, 0.9).toFixed(4) },
+    results,
+  };
+  emit(
+    `Transport simulation: ${info.transport}, loss ${info.loss}: ${ok.length}/${trials} verified within ${budget}x budget; median ${info.framesPerSourceSymbol.median} frames per source symbol, reception overhead ${(info.receptionOverhead.median * 100).toFixed(2)}%`,
+    info,
+  );
   if (ok.length < trials) process.exitCode = 2;
 }
 
@@ -412,7 +504,12 @@ async function cmdVerify(): Promise<void> {
   const b = readFileSync(needFile(2, "second file"));
   const [ha, hb] = [toHex(await sha256(a)), toHex(await sha256(b))];
   const same = bytesEqual(a, b);
-  emit(same ? `IDENTICAL  ${a.length} bytes  sha256 ${ha}` : `DIFFERENT\n  ${positionals[1]}: ${a.length} bytes  ${ha}\n  ${positionals[2]}: ${b.length} bytes  ${hb}`, { identical: same, a: { bytes: a.length, sha256: ha }, b: { bytes: b.length, sha256: hb } });
+  emit(
+    same
+      ? `IDENTICAL  ${a.length} bytes  sha256 ${ha}`
+      : `DIFFERENT\n  ${positionals[1]}: ${a.length} bytes  ${ha}\n  ${positionals[2]}: ${b.length} bytes  ${hb}`,
+    { identical: same, a: { bytes: a.length, sha256: ha }, b: { bytes: b.length, sha256: hb } },
+  );
   if (!same) process.exitCode = 1;
 }
 
@@ -429,15 +526,23 @@ async function main(): Promise<void> {
     return;
   }
   switch (cmd) {
-    case "encode": return cmdEncode();
-    case "render": return cmdRender();
+    case "encode":
+      return cmdEncode();
+    case "render":
+      return cmdRender();
     case "decode":
-    case "scan": return cmdDecode();
-    case "inspect": return cmdInspect();
-    case "simulate": return cmdSimulate();
-    case "benchmark": return cmdBenchmark();
-    case "verify": return cmdVerify();
-    default: throw new UsageError(`unknown command "${cmd}" (try --help)`);
+    case "scan":
+      return cmdDecode();
+    case "inspect":
+      return cmdInspect();
+    case "simulate":
+      return cmdSimulate();
+    case "benchmark":
+      return cmdBenchmark();
+    case "verify":
+      return cmdVerify();
+    default:
+      throw new UsageError(`unknown command "${cmd}" (try --help)`);
   }
 }
 

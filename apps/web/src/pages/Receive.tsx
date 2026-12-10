@@ -158,7 +158,6 @@ export function Receive() {
         }
       }
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [settings.history, stopCamera],
   );
 
@@ -167,7 +166,8 @@ export function Receive() {
     const w = new Worker(new URL("../workers/receiver.worker.ts", import.meta.url), { type: "module" });
     worker.current = w;
     await new Promise<void>((resolve, reject) => {
-      w.onmessage = (ev: MessageEvent<ReceiverResponse>) => (ev.data.type === "ready" ? resolve() : ev.data.type === "error" ? reject(new Error(ev.data.message)) : undefined);
+      w.onmessage = (ev: MessageEvent<ReceiverResponse>) =>
+        ev.data.type === "ready" ? resolve() : ev.data.type === "error" ? reject(new Error(ev.data.message)) : undefined;
       w.onerror = (e) => reject(new Error(e.message || "decoder failed to load"));
       w.postMessage({
         type: "init",
@@ -202,7 +202,9 @@ export function Receive() {
             const ctx = c.getContext("2d", { willReadFrequently: true })!;
             ctx.drawImage(v, 0, 0);
             const img = ctx.getImageData(0, 0, c.width, c.height);
-            worker.current?.postMessage({ type: "pixels", data: img.data.buffer, width: c.width, height: c.height, t } satisfies ReceiverRequest, [img.data.buffer]);
+            worker.current?.postMessage({ type: "pixels", data: img.data.buffer, width: c.width, height: c.height, t } satisfies ReceiverRequest, [
+              img.data.buffer,
+            ]);
           }
         } catch {
           busy.current = false;
@@ -323,7 +325,9 @@ export function Receive() {
       <div className="stack lg" data-testid="receive-done">
         <div className="verified-mark">
           <div className="box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="square"><path d="M4 12.5l5.5 5.5L20 6.5" /></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="square">
+              <path d="M4 12.5l5.5 5.5L20 6.5" />
+            </svg>
           </div>
           <div>
             <p className="eyebrow">Transfer complete</p>
@@ -338,7 +342,11 @@ export function Receive() {
           <Stat label="Integrity" value={<span className="badge ok">SHA-256 verified</span>} />
         </dl>
         <p className="small muted">
-          SHA-256 <code data-testid="done-sha" data-sha={done.sha256} title={done.sha256}>{hexShort(done.sha256)}</code>. The reconstructed file matches the digest announced by the sender
+          SHA-256{" "}
+          <code data-testid="done-sha" data-sha={done.sha256} title={done.sha256}>
+            {hexShort(done.sha256)}
+          </code>
+          . The reconstructed file matches the digest announced by the sender
           {s.encrypted ? " and was authenticated with your password" : ""}.
         </p>
         <div className="row">
@@ -351,8 +359,21 @@ export function Receive() {
           >
             Save file
           </button>
-          <button className="btn big" onClick={() => { setDone(null); setPhase("idle"); setStatus(null); }}>Receive another</button>
-          {saved && <span className="badge ok" role="status">Saved</span>}
+          <button
+            className="btn big"
+            onClick={() => {
+              setDone(null);
+              setPhase("idle");
+              setStatus(null);
+            }}
+          >
+            Receive another
+          </button>
+          {saved && (
+            <span className="badge ok" role="status">
+              Saved
+            </span>
+          )}
         </div>
         <p className="small muted">PhotonTransfer never opens received files. Only open files from senders you trust.</p>
         <details open={showDetails} onToggle={(e) => setShowDetails((e.target as HTMLDetailsElement).open)}>
@@ -360,13 +381,51 @@ export function Receive() {
           <div className="table-wrap">
             <table>
               <tbody>
-                <tr><th>Session</th><td className="mono">{s.sessionId?.toString(16).padStart(8, "0")}</td></tr>
-                <tr><th>Transport</th><td>{s.transport?.toUpperCase()}, {s.blocksTotal} block(s), {s.totalSymbols} source symbols of {s.symbolSize} bytes</td></tr>
-                <tr><th>Packets</th><td>{s.packets.useful} useful, {s.packets.redundant} redundant, {s.packets.duplicate} duplicate, {s.packets.manifests} manifests, {s.packets.rejected} rejected, {s.packets.foreign} from other sessions</td></tr>
-                <tr><th>Reception overhead</th><td>{s.totalSymbols ? (((s.packets.useful + s.packets.redundant + s.packets.duplicate) / s.totalSymbols - 1) * 100).toFixed(1) : "0"}% beyond the minimum</td></tr>
-                <tr><th>Transmitted size</th><td>{formatBytes(s.transferLength)}{s.compressed ? " (compressed)" : ""}{s.encrypted ? " (encrypted)" : ""}</td></tr>
-                <tr><th>Reconstruction</th><td>assemble {done.timings.assembleMs?.toFixed(1)} ms, decrypt {done.timings.decryptMs?.toFixed(1)} ms, inflate {done.timings.inflateMs?.toFixed(1)} ms, hash {done.timings.hashMs?.toFixed(1)} ms</td></tr>
-                <tr><th>Full SHA-256</th><td className="mono" style={{ wordBreak: "break-all" }}>{done.sha256}</td></tr>
+                <tr>
+                  <th>Session</th>
+                  <td className="mono">{s.sessionId?.toString(16).padStart(8, "0")}</td>
+                </tr>
+                <tr>
+                  <th>Transport</th>
+                  <td>
+                    {s.transport?.toUpperCase()}, {s.blocksTotal} block(s), {s.totalSymbols} source symbols of {s.symbolSize} bytes
+                  </td>
+                </tr>
+                <tr>
+                  <th>Packets</th>
+                  <td>
+                    {s.packets.useful} useful, {s.packets.redundant} redundant, {s.packets.duplicate} duplicate, {s.packets.manifests} manifests,{" "}
+                    {s.packets.rejected} rejected, {s.packets.foreign} from other sessions
+                  </td>
+                </tr>
+                <tr>
+                  <th>Reception overhead</th>
+                  <td>
+                    {s.totalSymbols ? (((s.packets.useful + s.packets.redundant + s.packets.duplicate) / s.totalSymbols - 1) * 100).toFixed(1) : "0"}% beyond
+                    the minimum
+                  </td>
+                </tr>
+                <tr>
+                  <th>Transmitted size</th>
+                  <td>
+                    {formatBytes(s.transferLength)}
+                    {s.compressed ? " (compressed)" : ""}
+                    {s.encrypted ? " (encrypted)" : ""}
+                  </td>
+                </tr>
+                <tr>
+                  <th>Reconstruction</th>
+                  <td>
+                    assemble {done.timings.assembleMs?.toFixed(1)} ms, decrypt {done.timings.decryptMs?.toFixed(1)} ms, inflate{" "}
+                    {done.timings.inflateMs?.toFixed(1)} ms, hash {done.timings.hashMs?.toFixed(1)} ms
+                  </td>
+                </tr>
+                <tr>
+                  <th>Full SHA-256</th>
+                  <td className="mono" style={{ wordBreak: "break-all" }}>
+                    {done.sha256}
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -382,7 +441,11 @@ export function Receive() {
         <p className="eyebrow">Receive</p>
         <h2>Point the camera at the animated code</h2>
       </div>
-      {error && <p className="note bad" role="alert" data-testid="receive-error">{error}</p>}
+      {error && (
+        <p className="note bad" role="alert" data-testid="receive-error">
+          {error}
+        </p>
+      )}
       <div className="recv-layout">
         <div className="stack">
           <div className="viewfinder">
@@ -395,7 +458,9 @@ export function Receive() {
             )}
             {phase === "scanning" && (
               <div className="hud" aria-live="polite">
-                <span className={`badge ${scan?.locked ? "lock" : ""}`} data-testid="scan-indicator">{scan?.locked ? "CODE LOCKED" : "SEARCHING"}</span>
+                <span className={`badge ${scan?.locked ? "lock" : ""}`} data-testid="scan-indicator">
+                  {scan?.locked ? "CODE LOCKED" : "SEARCHING"}
+                </span>
                 {scan?.qr && <span className="badge">QR {scan.qr}</span>}
                 {scan && scan.fps > 0 && <span className="badge">{scan.fps.toFixed(0)} scans/s</span>}
               </div>
@@ -408,8 +473,12 @@ export function Receive() {
               </button>
             ) : (
               <>
-                <button className="btn grow" onClick={cancel} data-testid="cancel-receive">Cancel</button>
-                <button className="btn quiet" onClick={() => void startCamera(deviceId || undefined)}>Restart</button>
+                <button className="btn grow" onClick={cancel} data-testid="cancel-receive">
+                  Cancel
+                </button>
+                <button className="btn quiet" onClick={() => void startCamera(deviceId || undefined)}>
+                  Restart
+                </button>
               </>
             )}
           </div>
@@ -418,7 +487,9 @@ export function Receive() {
               Camera
               <select value={deviceId} onChange={(e) => void startCamera(e.target.value)} data-testid="camera-select">
                 {devices.map((d, i) => (
-                  <option key={d.deviceId} value={d.deviceId}>{d.label || `Camera ${i + 1}`}</option>
+                  <option key={d.deviceId} value={d.deviceId}>
+                    {d.label || `Camera ${i + 1}`}
+                  </option>
                 ))}
               </select>
             </label>
@@ -427,7 +498,12 @@ export function Receive() {
             <summary>No camera? Use a recording</summary>
             <label className="field">
               Video of a transmission
-              <input type="file" accept="video/*" data-testid="recording-input" onChange={(e) => e.target.files?.[0] && void startRecording(e.target.files[0])} />
+              <input
+                type="file"
+                accept="video/*"
+                data-testid="recording-input"
+                onChange={(e) => e.target.files?.[0] && void startRecording(e.target.files[0])}
+              />
               <span className="hint">Decoded on this device like live camera input.</span>
             </label>
           </details>
@@ -436,7 +512,11 @@ export function Receive() {
         <div className="stack" aria-live="polite">
           {!st || st.state === "idle" ? (
             <div className="panel stack sm">
-              {st && (st.rejectedBy["over-limit"] ?? 0) > 0 && <p className="note bad small" role="alert">A transmission is in view, but it is larger than your receive limit ({settings.maxReceiveMiB} MiB). Raise the limit in Settings to accept it.</p>}
+              {st && (st.rejectedBy["over-limit"] ?? 0) > 0 && (
+                <p className="note bad small" role="alert">
+                  A transmission is in view, but it is larger than your receive limit ({settings.maxReceiveMiB} MiB). Raise the limit in Settings to accept it.
+                </p>
+              )}
               <h3>Waiting for a transmission</h3>
               <ul className="ticks small muted">
                 <li>Fill most of the frame with the code, keeping all four corners visible.</li>
@@ -454,8 +534,17 @@ export function Receive() {
                   {st.encrypted && <span className={`badge ${st.locked ? "warn" : "ok"}`}>{st.locked ? "LOCKED" : "UNLOCKED"}</span>}
                 </div>
                 <p className="small muted">
-                  {st.file ? `${formatBytes(st.file.size)} - ${st.file.mime}` : st.state === "buffering" ? "Collecting frames until the file description comes round again." : `${formatBytes(st.transferLength)} to receive`}
-                  {st.sessionId !== null && <> - session <span className="mono">{st.sessionId.toString(16).padStart(8, "0")}</span></>}
+                  {st.file
+                    ? `${formatBytes(st.file.size)} - ${st.file.mime}`
+                    : st.state === "buffering"
+                      ? "Collecting frames until the file description comes round again."
+                      : `${formatBytes(st.transferLength)} to receive`}
+                  {st.sessionId !== null && (
+                    <>
+                      {" "}
+                      - session <span className="mono">{st.sessionId.toString(16).padStart(8, "0")}</span>
+                    </>
+                  )}
                 </p>
                 {st.locked && (
                   <form
@@ -467,10 +556,23 @@ export function Receive() {
                   >
                     <label className="field">
                       Password
-                      <input type="password" value={password} onChange={(e) => { setPassword(e.target.value); setPwState("idle"); }} autoComplete="off" data-testid="receive-password" />
+                      <input
+                        type="password"
+                        value={password}
+                        onChange={(e) => {
+                          setPassword(e.target.value);
+                          setPwState("idle");
+                        }}
+                        autoComplete="off"
+                        data-testid="receive-password"
+                      />
                       <span className="hint">Scanning continues while you type.</span>
                     </label>
-                    {pwState === "wrong" && <p className="note bad small" role="alert" data-testid="wrong-password">That password is not correct.</p>}
+                    {pwState === "wrong" && (
+                      <p className="note bad small" role="alert" data-testid="wrong-password">
+                        That password is not correct.
+                      </p>
+                    )}
                     <button className="btn ink" type="submit" disabled={!password || pwState === "checking"} data-testid="unlock">
                       {pwState === "checking" ? "Checking..." : "Unlock"}
                     </button>
@@ -481,15 +583,25 @@ export function Receive() {
               <div className="stack sm">
                 <div className="row small">
                   <span className="grow">
-                    {st.state === "assembled" ? (st.locked ? "All data received - enter the password to finish" : "Verifying...") : `Recovered ${st.symbolsRecovered} of ${st.totalSymbols || "?"} pieces`}
+                    {st.state === "assembled"
+                      ? st.locked
+                        ? "All data received - enter the password to finish"
+                        : "Verifying..."
+                      : `Recovered ${st.symbolsRecovered} of ${st.totalSymbols || "?"} pieces`}
                   </span>
-                  <span className="mono" data-testid="progress-pct">{(progress * 100).toFixed(0)}%</span>
+                  <span className="mono" data-testid="progress-pct">
+                    {(progress * 100).toFixed(0)}%
+                  </span>
                 </div>
                 <Meter value={progress} label="Recovery progress" />
                 <p className="small muted">
                   {Number.isFinite(remaining) && st.state === "receiving"
-                    ? remaining < 5 ? "Nearly done." : `Roughly ${formatDuration(remaining)} left at the current pace - this changes with how steadily the camera sees the code.`
-                    : st.state === "receiving" ? "Time remaining is unknown until frames arrive steadily." : ""}
+                    ? remaining < 5
+                      ? "Nearly done."
+                      : `Roughly ${formatDuration(remaining)} left at the current pace - this changes with how steadily the camera sees the code.`
+                    : st.state === "receiving"
+                      ? "Time remaining is unknown until frames arrive steadily."
+                      : ""}
                 </p>
               </div>
 
@@ -501,9 +613,18 @@ export function Receive() {
                 <Stat label="Duplicates" value={st.packets.duplicate + st.packets.redundant} />
                 <Stat label="Rejected" value={st.packets.rejected} />
               </dl>
-              {(st.rejectedBy["over-limit"] ?? 0) > 0 && <p className="note bad small" role="alert">This transmission is larger than your receive limit ({settings.maxReceiveMiB} MiB) and is being ignored. Raise the limit in Settings to accept it.</p>}
+              {(st.rejectedBy["over-limit"] ?? 0) > 0 && (
+                <p className="note bad small" role="alert">
+                  This transmission is larger than your receive limit ({settings.maxReceiveMiB} MiB) and is being ignored. Raise the limit in Settings to accept
+                  it.
+                </p>
+              )}
               {st.otherSessions > 0 && <p className="note warn small">Another transmission is also in view. Frames from it are being ignored.</p>}
-              {scan && <p className="small muted mono">decode {scan.decodeMs.toFixed(0)} ms/frame{scan.roi ? " (tracking)" : ""}</p>}
+              {scan && (
+                <p className="small muted mono">
+                  decode {scan.decodeMs.toFixed(0)} ms/frame{scan.roi ? " (tracking)" : ""}
+                </p>
+              )}
             </>
           )}
         </div>

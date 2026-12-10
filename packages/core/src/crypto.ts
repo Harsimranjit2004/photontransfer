@@ -34,35 +34,15 @@ export const NONCE_META = new Uint8Array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]);
 export const NONCE_PAYLOAD = new Uint8Array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2]);
 
 export async function deriveKey(password: string, salt: Uint8Array, iterations: number): Promise<CryptoKey> {
-  const material = await subtle().importKey(
-    "raw",
-    buf(new TextEncoder().encode(password.normalize("NFKC"))),
-    "PBKDF2",
-    false,
-    ["deriveKey"],
-  );
-  return subtle().deriveKey(
-    { name: "PBKDF2", hash: "SHA-256", salt: buf(salt), iterations },
-    material,
-    { name: "AES-GCM", length: 256 },
-    false,
-    ["encrypt", "decrypt"],
-  );
+  const material = await subtle().importKey("raw", buf(new TextEncoder().encode(password.normalize("NFKC"))), "PBKDF2", false, ["deriveKey"]);
+  return subtle().deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: buf(salt), iterations }, material, { name: "AES-GCM", length: 256 }, false, [
+    "encrypt",
+    "decrypt",
+  ]);
 }
 
-export async function aesGcmEncrypt(
-  key: CryptoKey,
-  nonce: Uint8Array,
-  plaintext: Uint8Array,
-  aad: Uint8Array,
-): Promise<Uint8Array> {
-  return new Uint8Array(
-    await subtle().encrypt(
-      { name: "AES-GCM", iv: buf(nonce), additionalData: buf(aad), tagLength: GCM_TAG_LEN * 8 },
-      key,
-      buf(plaintext),
-    ),
-  );
+export async function aesGcmEncrypt(key: CryptoKey, nonce: Uint8Array, plaintext: Uint8Array, aad: Uint8Array): Promise<Uint8Array> {
+  return new Uint8Array(await subtle().encrypt({ name: "AES-GCM", iv: buf(nonce), additionalData: buf(aad), tagLength: GCM_TAG_LEN * 8 }, key, buf(plaintext)));
 }
 
 export class AuthenticationError extends Error {
@@ -73,20 +53,11 @@ export class AuthenticationError extends Error {
 }
 
 /** Decrypt and authenticate. Throws AuthenticationError on any mismatch. */
-export async function aesGcmDecrypt(
-  key: CryptoKey,
-  nonce: Uint8Array,
-  ciphertext: Uint8Array,
-  aad: Uint8Array,
-): Promise<Uint8Array> {
+export async function aesGcmDecrypt(key: CryptoKey, nonce: Uint8Array, ciphertext: Uint8Array, aad: Uint8Array): Promise<Uint8Array> {
   if (ciphertext.length < GCM_TAG_LEN) throw new AuthenticationError();
   try {
     return new Uint8Array(
-      await subtle().decrypt(
-        { name: "AES-GCM", iv: buf(nonce), additionalData: buf(aad), tagLength: GCM_TAG_LEN * 8 },
-        key,
-        buf(ciphertext),
-      ),
+      await subtle().decrypt({ name: "AES-GCM", iv: buf(nonce), additionalData: buf(aad), tagLength: GCM_TAG_LEN * 8 }, key, buf(ciphertext)),
     );
   } catch {
     throw new AuthenticationError();

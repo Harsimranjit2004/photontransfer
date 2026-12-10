@@ -7,17 +7,7 @@ import { join } from "node:path";
 import { PNG } from "pngjs";
 
 // 9x9 mark: a QR finder pattern whose lower-right corner breaks into a beam of travelling modules.
-const GRID = [
-  "#######..",
-  "#.....#..",
-  "#.###.#..",
-  "#.###.#.o",
-  "#.###.#..",
-  "#.....#o.",
-  "#######..",
-  "......o.o",
-  "...o.o..o",
-];
+const GRID = ["#######..", "#.....#..", "#.###.#..", "#.###.#.o", "#.###.#..", "#.....#o.", "#######..", "......o.o", "...o.o..o"];
 const INK = [20, 22, 26];
 const PAPER = [244, 242, 236];
 const BEAM = [240, 66, 28];
@@ -50,7 +40,10 @@ GRID.forEach((row, y) =>
     if (ch !== ".") rects += `<rect x="${x + 1.5}" y="${y + 1.5}" width="1" height="1" fill="${ch === "#" ? "#14161a" : "#f0421c"}"/>`;
   }),
 );
-writeFileSync(join(out, "icon.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect width="12" height="12" fill="#f4f2ec"/>${rects}</svg>\n`);
+writeFileSync(
+  join(out, "icon.svg"),
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect width="12" height="12" fill="#f4f2ec"/>${rects}</svg>\n`,
+);
 writeFileSync(join(out, "icon-192.png"), png(192, 0.1));
 writeFileSync(join(out, "icon-512.png"), png(512, 0.1));
 writeFileSync(join(out, "icon-maskable-512.png"), png(512, 0.2));

@@ -46,7 +46,17 @@ async function scan(
     for (const r of found) receiver.push(r.packet, t);
   }
   found = [];
-  post({ type: "scan", found: corners ? 1 : 0, corners, decodeMs: performance.now() - t0, usedRoi, status: receiver.status, frameWidth: full.width, frameHeight: full.height, qr: lastQr });
+  post({
+    type: "scan",
+    found: corners ? 1 : 0,
+    corners,
+    decodeMs: performance.now() - t0,
+    usedRoi,
+    status: receiver.status,
+    frameWidth: full.width,
+    frameHeight: full.height,
+    qr: lastQr,
+  });
 }
 
 self.onmessage = async (ev: MessageEvent<ReceiverRequest>) => {

@@ -63,7 +63,12 @@ export function poseQuad(pose: Pose, camW: number, camH: number): Quad {
   const rx = (pose.pitch * Math.PI) / 180;
   const cx = camW / 2 + (pose.offsetX ?? 0) * camW;
   const cy = camH / 2 + (pose.offsetY ?? 0) * camH;
-  const corners: Array<[number, number]> = [[-h, -h], [h, -h], [h, h], [-h, h]];
+  const corners: Array<[number, number]> = [
+    [-h, -h],
+    [h, -h],
+    [h, h],
+    [-h, h],
+  ];
   return corners.map(([x0, y0]) => {
     let x = x0 * Math.cos(rz) - y0 * Math.sin(rz);
     let y = x0 * Math.sin(rz) + y0 * Math.cos(rz);
@@ -85,7 +90,12 @@ export function poseQuad(pose: Pose, camW: number, camH: number): Quad {
  */
 export function project(src: GrayImage, quad: Quad, camW: number, camH: number, background = 40, ss = 2): GrayImage {
   const S = src.width;
-  const Hm = homography(quad, [{ x: 0, y: 0 }, { x: S, y: 0 }, { x: S, y: src.height }, { x: 0, y: src.height }]);
+  const Hm = homography(quad, [
+    { x: 0, y: 0 },
+    { x: S, y: 0 },
+    { x: S, y: src.height },
+    { x: 0, y: src.height },
+  ]);
   const out = new Uint8Array(camW * camH).fill(background);
   const minX = Math.max(0, Math.floor(Math.min(...quad.map((p) => p.x))));
   const maxX = Math.min(camW - 1, Math.ceil(Math.max(...quad.map((p) => p.x))));

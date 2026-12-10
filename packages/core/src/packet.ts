@@ -35,14 +35,7 @@ import {
   TRANSPORT_SEQ,
 } from "./limits.ts";
 
-export type PacketErrorCode =
-  | "too-short"
-  | "bad-magic"
-  | "unsupported-version"
-  | "unknown-type"
-  | "bad-crc"
-  | "malformed"
-  | "limit";
+export type PacketErrorCode = "too-short" | "bad-magic" | "unsupported-version" | "unknown-type" | "bad-crc" | "malformed" | "limit";
 
 export class PacketError extends Error {
   readonly code: PacketErrorCode;
@@ -100,9 +93,7 @@ export interface DataPacket {
   payload: Uint8Array;
 }
 
-export type ParsedPacket =
-  | { type: "manifest"; manifest: Manifest; raw: Uint8Array }
-  | { type: "data"; data: DataPacket; raw: Uint8Array };
+export type ParsedPacket = { type: "manifest"; manifest: Manifest; raw: Uint8Array } | { type: "data"; data: DataPacket; raw: Uint8Array };
 
 function header(type: number, sessionId: number, out: Uint8Array): void {
   out[0] = MAGIC;
@@ -320,7 +311,11 @@ export function describePacket(raw: Uint8Array): Record<string, unknown> {
   try {
     const p = parsePacket(raw);
     base.valid = true;
-    base.crc32c = "0x" + readU32(raw, raw.length - 4).toString(16).padStart(8, "0");
+    base.crc32c =
+      "0x" +
+      readU32(raw, raw.length - 4)
+        .toString(16)
+        .padStart(8, "0");
     if (p.type === "data") {
       return { ...base, type: "DATA", sessionId: hex32(p.data.sessionId), block: p.data.block, esi: p.data.esi, payloadLength: p.data.payload.length };
     }

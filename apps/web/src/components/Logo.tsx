@@ -5,7 +5,9 @@ export function Logo() {
   return (
     <svg viewBox="0 0 9 9" shapeRendering="crispEdges" aria-hidden="true">
       {GRID.flatMap((row, y) =>
-        [...row].map((ch, x) => (ch === "." ? null : <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={ch === "#" ? "currentColor" : "var(--beam)"} />)),
+        [...row].map((ch, x) =>
+          ch === "." ? null : <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={ch === "#" ? "currentColor" : "var(--beam)"} />,
+        ),
       )}
     </svg>
   );

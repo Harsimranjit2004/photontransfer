@@ -41,7 +41,9 @@ export function App() {
   }, [page]);
   return (
     <div className="shell">
-      <a className="skip" href="#main">Skip to content</a>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
       <header className="topbar">
         <a className="brand" href="#/" aria-label="PhotonTransfer home">
           <Logo />
@@ -69,7 +71,9 @@ export function App() {
         {!["/", ...ROUTES.map((r) => r.path)].includes(page) && (
           <div className="stack">
             <h2>Page not found</h2>
-            <a className="btn" href="#/">Back to start</a>
+            <a className="btn" href="#/">
+              Back to start
+            </a>
           </div>
         )}
       </main>

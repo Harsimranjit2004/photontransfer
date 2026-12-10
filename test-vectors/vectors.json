@@ -1,0 +1,276 @@
+{
+  "description": "POTP v1 golden test vectors. All integers big-endian; hex strings are whole packets including the CRC-32C trailer.",
+  "input": {
+    "fileHex": "0d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a",
+    "sessionId": "0badc0de",
+    "symbolSize": 64,
+    "maxBlockSymbols": 4,
+    "manifestInterval": 4
+  },
+  "primitives": {
+    "crc32c_123456789": "e3069283",
+    "fmix32": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1364076727
+      ],
+      [
+        3735928559,
+        233162409
+      ]
+    ],
+    "symbolSeed_session_block1_esi7": 267064117,
+    "streamWords_seed42": [
+      939911724,
+      3948730756,
+      321366731
+    ],
+    "rlfCoefficients_block0_esi4_K4": [
+      1
+    ],
+    "rlfCoefficients_block0_esi100_K70": [
+      917485052,
+      331064857,
+      30
+    ],
+    "ltDegreeCdf_K8": [
+      0.18907563025210083,
+      0.5042016806722689,
+      0.6302521008403361,
+      0.9369747899159664,
+      0.9621848739495799,
+      0.9789915966386555,
+      0.9909963985594239,
+      1.0000000000000002
+    ],
+    "ltNeighbors_block0_esi8to15_K8": [
+      [
+        3
+      ],
+      [
+        4,
+        7,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        0,
+        4,
+        5
+      ],
+      [
+        0
+      ],
+      [
+        0,
+        3,
+        5,
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "base45": [
+      [
+        "AB",
+        "BB8"
+      ],
+      [
+        "Hello!!",
+        "%69 VD92EX0"
+      ],
+      [
+        "base-45",
+        "UJCLQE7W581"
+      ]
+    ],
+    "qrCapacity": [
+      {
+        "version": 1,
+        "ecc": "L",
+        "bytes": 17,
+        "alnum": 25,
+        "potpBinary": 17,
+        "potpBase45": 16
+      },
+      {
+        "version": 20,
+        "ecc": "L",
+        "bytes": 858,
+        "alnum": 1249,
+        "potpBinary": 858,
+        "potpBase45": 832
+      },
+      {
+        "version": 22,
+        "ecc": "L",
+        "bytes": 1003,
+        "alnum": 1460,
+        "potpBinary": 1003,
+        "potpBase45": 972
+      },
+      {
+        "version": 32,
+        "ecc": "L",
+        "bytes": 1952,
+        "alnum": 2840,
+        "potpBinary": 1952,
+        "potpBase45": 1892
+      },
+      {
+        "version": 40,
+        "ecc": "L",
+        "bytes": 2953,
+        "alnum": 4296,
+        "potpBinary": 2953,
+        "potpBase45": 2863
+      },
+      {
+        "version": 12,
+        "ecc": "M",
+        "bytes": 287,
+        "alnum": 419,
+        "potpBinary": 287,
+        "potpBase45": 278
+      },
+      {
+        "version": 40,
+        "ecc": "H",
+        "bytes": 1273,
+        "alnum": 1852,
+        "potpBinary": 1273,
+        "potpBase45": 1234
+      }
+    ]
+  },
+  "transfers": {
+    "seq": {
+      "manifest": "50100badc0de0000000040000400000000012c004a00000000012c7495878241a999f52387ddea03e7c4283a0bb25da1c14d09d8fd745cd909b0350a766563746f722e62696e186170706c69636174696f6e2f6f637465742d73747265616d63507c40",
+      "blockK": [
+        3,
+        2
+      ],
+      "source_b0_e0": "50110badc0de0000000000000d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6575ba5a4",
+      "source_b1_last": "50110badc0de0001000000010d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a00000000000000000000000000000000000000000c776ee5",
+      "schedule_first_12": [
+        "M",
+        "0:0",
+        "0:1",
+        "0:2",
+        "M",
+        "1:0",
+        "1:1",
+        "0:0",
+        "M",
+        "0:1",
+        "0:2",
+        "1:0"
+      ]
+    },
+    "rlf": {
+      "manifest": "50100badc0de0001000040000400000000012c004a00000000012c7495878241a999f52387ddea03e7c4283a0bb25da1c14d09d8fd745cd909b0350a766563746f722e62696e186170706c69636174696f6e2f6f637465742d73747265616d6445b213",
+      "blockK": [
+        3,
+        2
+      ],
+      "source_b0_e0": "50110badc0de0000000000000d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6575ba5a4",
+      "source_b1_last": "50110badc0de0001000000010d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a00000000000000000000000000000000000000000c776ee5",
+      "repair_b0_K": "50110badc0de000000000003c0c0c0c0c0c0c0c0404040404040404040c0c0c0c0c0c0c0c0c0404040404040404040c0c0c0c0c0c0c0c0c0404040404040404040c0c0c0c0c0c0c0c0c0c0409c6c0d15",
+      "repair_b0_K1": "50110badc0de000000000004cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f86f594cf32",
+      "repair_b1_1000": "50110badc0de0001000003e84d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff06ab3ab65a",
+      "schedule_first_12": [
+        "M",
+        "0:0",
+        "0:1",
+        "0:2",
+        "M",
+        "1:0",
+        "1:1",
+        "0:3",
+        "M",
+        "1:2",
+        "0:4",
+        "1:3"
+      ]
+    },
+    "lt": {
+      "manifest": "50100badc0de0002000040000400000000012c004a00000000012c7495878241a999f52387ddea03e7c4283a0bb25da1c14d09d8fd745cd909b0350a766563746f722e62696e186170706c69636174696f6e2f6f637465742d73747265616d6d7be0e6",
+      "blockK": [
+        3,
+        2
+      ],
+      "source_b0_e0": "50110badc0de0000000000000d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6575ba5a4",
+      "source_b1_last": "50110badc0de0001000000010d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a00000000000000000000000000000000000000000c776ee5",
+      "repair_b0_K": "50110badc0de0000000000034040404040404040c0c0c0c0c0c0c0c0c0404040404040404040c0c0c0c0c0c0c0c0c0404040404040404040c0c0c0c0c0c0c0c0c040404040404040404040c0b20c6c41",
+      "repair_b0_K1": "50110badc0de0000000000044d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff06dbf4ae66",
+      "repair_b1_1000": "50110badc0de0001000003e84d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff06ab3ab65a",
+      "schedule_first_12": [
+        "M",
+        "0:0",
+        "0:1",
+        "0:2",
+        "M",
+        "1:0",
+        "1:1",
+        "0:3",
+        "M",
+        "1:2",
+        "0:4",
+        "1:3"
+      ]
+    }
+  },
+  "encrypted": {
+    "password": "correct horse battery staple",
+    "kdfIterations": 100000,
+    "saltHex": "0102030405060708090a0b0c0d0e0f10",
+    "manifest": "50100badc0de0201000040000400000000013c01000186a00102030405060708090a0b0c0d0e0f10005a76b34faf773327bacc79d3b876edb72fa6a5b5db3807f59f9e75993676f89ed30367967884163660ed21b3403c22d894480b4b36d07743049e205eb43df19a2e8ded3e2f9e69475453fb55198cbd374fd0afd0ba5e3150204862a1c52ec5",
+    "source_b0_e0": "50110badc0de0000000000006417caca4d4bc80106b9c8b1540f38d6051b45a9f94f93185fe1b52810c630c38c7b5d1731338c7694932253451324eabe2f6d4c76859a695542d7ff16f9aa555bc44ff0",
+    "transferLength": 316
+  },
+  "compressed": {
+    "inputText": "abcabcabc x100",
+    "manifest": "50100badc0de0101010040000400000000000c003a000000000384b68f582fa63fb04d5b5bb821eaf7d13e5eedb3d9ac3bf9aade4a1ae2a13d7f4208746578742e7478740a746578742f706c61696e39a6de27",
+    "transferLength": 12,
+    "source_b0_e0": "50110badc0de0000000000004b4c4a1e45a368140d2002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000094ac899d"
+  },
+  "invalid": [
+    {
+      "name": "bad magic",
+      "hex": "51110badc0de0000000000000d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6575ba5a4",
+      "expect": "bad-magic"
+    },
+    {
+      "name": "unsupported version 2",
+      "hex": "50210badc0de0000000000000d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6575ba5a4",
+      "expect": "unsupported-version"
+    },
+    {
+      "name": "flipped payload bit (CRC mismatch)",
+      "hex": "50110badc0de0000000000000d141b222930373e004c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6575ba5a4",
+      "expect": "bad-crc"
+    },
+    {
+      "name": "truncated",
+      "hex": "50110badc0de0000",
+      "expect": "too-short"
+    },
+    {
+      "name": "empty",
+      "hex": "",
+      "expect": "too-short"
+    }
+  ]
+}

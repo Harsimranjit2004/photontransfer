@@ -45,9 +45,7 @@ export interface FrameMsg {
   modules: Uint8Array;
 }
 export type SenderResponse =
-  | { type: "ready"; info: SenderInfo }
-  | { type: "frames"; frames: FrameMsg[]; encodeMs: number }
-  | { type: "error"; message: string };
+  { type: "ready"; info: SenderInfo } | { type: "frames"; frames: FrameMsg[]; encodeMs: number } | { type: "error"; message: string };
 
 export type ReceiverRequest =
   | { type: "init"; wasmUrl: string; maxTransferBytes: number; maxFileBytes: number; effort: "fast" | "thorough" }

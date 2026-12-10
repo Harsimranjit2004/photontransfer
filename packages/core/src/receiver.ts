@@ -392,9 +392,7 @@ export class Receiver {
       encrypted,
       locked: encrypted && !this.key,
       compressed: !!m && (m.flags & FLAG_COMPRESSED) !== 0,
-      file: this.meta
-        ? { name: sanitizeFilename(this.meta.name), mime: sanitizeMime(this.meta.mime), size: this.meta.originalLength }
-        : null,
+      file: this.meta ? { name: sanitizeFilename(this.meta.name), mime: sanitizeMime(this.meta.mime), size: this.meta.originalLength } : null,
       transferLength: m ? m.transferLength : 0,
       symbolSize: m ? m.symbolSize : 0,
       totalSymbols: this.plan ? this.plan.totalSymbols : 0,

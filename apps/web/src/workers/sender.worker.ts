@@ -82,7 +82,10 @@ self.onmessage = async (ev: MessageEvent<SenderRequest>) => {
         const qr = encodeFrame(f.bytes, frameOpts);
         frames.push({ index: n, kind: f.kind, size: qr.size, modules: qr.modules });
       }
-      post({ type: "frames", frames, encodeMs: performance.now() - t0 }, frames.map((f) => f.modules.buffer));
+      post(
+        { type: "frames", frames, encodeMs: performance.now() - t0 },
+        frames.map((f) => f.modules.buffer),
+      );
     } else if (msg.type === "dispose") {
       sender = null;
     }

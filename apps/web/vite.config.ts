@@ -24,7 +24,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
   event.respondWith(
     caches.open(CACHE).then(async (cache) => {
-      const hit = (await cache.match(req, { ignoreSearch: true })) || (req.mode === "navigate" ? await cache.match("./") : undefined);
+      const hit = (await cache.match(req, { ignoreSearch: true, ignoreVary: true })) || (req.mode === "navigate" ? await cache.match("./", { ignoreVary: true }) : undefined);
       return hit || fetch(req);
     }),
   );

@@ -1,0 +1,7 @@
+node_modules
+dist
+artifacts
+package-lock.json
+test-vectors/vectors.json
+docs/research/*.md
+apps/web/public
