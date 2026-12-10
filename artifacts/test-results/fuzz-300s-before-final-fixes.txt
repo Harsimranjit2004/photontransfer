@@ -1,0 +1,7 @@
+parsePacket: 11895000 iterations, no failures
+decodeMeta: 19125000 iterations, no failures
+inflate: 2530000 iterations, no failures
+base45: 11090000 iterations, no failures
+y4m: 16590000 iterations, no failures
+receiverSession: 16350 iterations, no failures
+{"ok":true,"lastSeed":20273783,"iterations":{"parsePacket":11895000,"decodeMeta":19125000,"inflate":2530000,"base45":11090000,"y4m":16590000,"receiverSession":16350}}

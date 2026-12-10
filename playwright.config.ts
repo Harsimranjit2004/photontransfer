@@ -26,6 +26,8 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"] }, testMatch: /(app|lab|offline|a11y|loopback|screenshots)\.spec\.ts/ },
     { name: "mobile", use: { ...devices["Pixel 7"] }, testMatch: /mobile\.spec\.ts/ },
     { name: "camera", use: camera("camera.y4m"), testMatch: /camera\.spec\.ts/ },
+    // Demo recordings are produced on request only: PHOTON_DEMO=1 npx playwright test --project=demo
+    ...(process.env.PHOTON_DEMO ? [{ name: "demo", use: { ...devices["Desktop Chrome"] }, testMatch: /demo\.spec\.ts/ }] : []),
     { name: "camera-encrypted", use: camera("camera-encrypted.y4m"), testMatch: /camera-encrypted\.spec\.ts/ },
   ],
 });

@@ -762,6 +762,14 @@ ul.ticks li {
 .stage:focus-within .fs-bar {
   opacity: 1;
 }
+/* In landscape the free space is beside the code, so the controls sit there and never cover modules. */
+@media (orientation: landscape) {
+  .stage .fs-bar {
+    left: auto;
+    top: 0;
+    flex-direction: column;
+  }
+}
 .stage .fs-bar .btn {
   min-height: 36px;
   padding: 4px 12px;

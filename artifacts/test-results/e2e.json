@@ -1,0 +1,261 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.13.1_2/bin/node",
+      "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/node_modules/.bin/playwright",
+      "test",
+      "--project=demo"
+    ],
+    "configFile": "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/playwright.config.ts",
+    "rootDir": "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/tests/e2e/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/artifacts/tmp/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/(app|lab|offline|a11y|loopback|screenshots)\\.spec\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/artifacts/tmp/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "mobile",
+        "name": "mobile",
+        "testDir": "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/mobile\\.spec\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/artifacts/tmp/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "camera",
+        "name": "camera",
+        "testDir": "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/camera\\.spec\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/artifacts/tmp/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "demo",
+        "name": "demo",
+        "testDir": "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/demo\\.spec\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/artifacts/tmp/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "camera-encrypted",
+        "name": "camera-encrypted",
+        "testDir": "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/camera-encrypted\\.spec\\.ts/"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/artifacts/tmp/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "demo",
+        "testDir": "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/tests/e2e",
+        "snapshotDir": "/Users/stikbookinc/Desktop/Stikbook/Exp/photontransfer/tests/e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "demo"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "artifacts/test-results/e2e.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 6,
+    "webServer": {
+      "command": "npm run preview",
+      "url": "http://localhost:4173",
+      "reuseExistingServer": true,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "demo.spec.ts",
+      "file": "demo.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "record sender demonstration",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "demo",
+              "projectName": "demo",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13971,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T19:26:21.518Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05384557491ebd602dd7-b8e0cd4e926dd6230327",
+          "file": "demo.spec.ts",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "record receiver demonstration (virtual camera)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "demo",
+              "projectName": "demo",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 10612,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T19:26:21.518Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05384557491ebd602dd7-fd92de10c5f83d9df168",
+          "file": "demo.spec.ts",
+          "line": 44,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T19:26:21.303Z",
+    "duration": 14283.768,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

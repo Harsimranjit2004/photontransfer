@@ -1,0 +1,38 @@
+[
+ {
+  "qr": "12-M",
+  "qr_byte_capacity": 287,
+  "binary_packet_bytes": 287,
+  "base45_packet_bytes": 278,
+  "base45_vs_binary": 0.9686,
+  "binary_file_bytes_per_frame": 271,
+  "base45_file_bytes_per_frame": 262
+ },
+ {
+  "qr": "22-L",
+  "qr_byte_capacity": 1003,
+  "binary_packet_bytes": 1003,
+  "base45_packet_bytes": 972,
+  "base45_vs_binary": 0.9691,
+  "binary_file_bytes_per_frame": 987,
+  "base45_file_bytes_per_frame": 956
+ },
+ {
+  "qr": "32-L",
+  "qr_byte_capacity": 1952,
+  "binary_packet_bytes": 1952,
+  "base45_packet_bytes": 1892,
+  "base45_vs_binary": 0.9693,
+  "binary_file_bytes_per_frame": 1936,
+  "base45_file_bytes_per_frame": 1876
+ },
+ {
+  "qr": "40-L",
+  "qr_byte_capacity": 2953,
+  "binary_packet_bytes": 2953,
+  "base45_packet_bytes": 2863,
+  "base45_vs_binary": 0.9695,
+  "binary_file_bytes_per_frame": 2937,
+  "base45_file_bytes_per_frame": 2847
+ }
+]

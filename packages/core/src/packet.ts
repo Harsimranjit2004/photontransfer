@@ -21,6 +21,7 @@ import {
   MAX_BLOCK_SYMBOLS,
   MAX_BLOCKS,
   MAX_KDF_ITERATIONS,
+  MAX_MANIFEST_BYTES,
   MAX_MIME_BYTES,
   MAX_NAME_BYTES,
   MAX_SYMBOL_SIZE,
@@ -255,6 +256,7 @@ export function parsePacket(raw: Uint8Array): ParsedPacket {
 
   if (type === PACKET_TYPE_MANIFEST) {
     if (end < 19 + 2) throw new PacketError("too-short", "manifest truncated");
+    if (raw.length > MAX_MANIFEST_BYTES) throw new PacketError("limit", "manifest packet too large");
     const flags = raw[6]!;
     const transport = TRANSPORT_NAMES[raw[7]!];
     if (transport === undefined) throw new PacketError("malformed", "unknown transport");

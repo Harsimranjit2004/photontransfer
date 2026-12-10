@@ -1,0 +1,7 @@
+encoding,version,trials,success,qr_modules,camera_px_per_module,payload_bytes_per_frame,frame_decode_rate,goodput_Bps_median,goodput_Bps_min,goodput_Bps_expected,raw_display_Bps,seconds_median,decode_ms_per_frame,frames_dropped_busy
+binary,12,3,3/3,65,8.73,351,0.845,4064,4049,4064,4212,3.45,5.5,0
+binary,22,3,3/3,105,5.64,987,0.803,11431,11390,11431,11844,3.45,6.3,0
+binary,32,3,3/3,145,4.17,1936,0.803,22424,22343,22424,23232,3.45,6.3,0
+base45,12,3,3/3,65,8.73,340,0.845,3936,3922,3936,4080,3.45,5.2,0
+base45,22,3,3/3,105,5.64,956,0.806,11072,11032,11072,11472,3.45,5.6,0
+base45,32,3,3/3,145,4.17,1876,0.803,21729,21650,21729,22512,3.45,5.9,0

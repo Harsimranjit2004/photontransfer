@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-10T18:32:28.505Z",
+  "os": "darwin 27.2.0 arm64",
+  "cpu": "Apple M6",
+  "cores": 12,
+  "memoryGiB": 24,
+  "node": "v26.13.1",
+  "v8": "14.6.202.34-node.40",
+  "dependencies": {
+    "zxing-wasm": "3.1.8",
+    "qrcode-generator": "2.0.4",
+    "fflate": "0.8.4",
+    "jpeg-js": "0.4.4"
+  },
+  "smoke": false,
+  "note": "All optical figures are SOFTWARE SIMULATIONS using the real QR encoder and decoder. No physical camera or display was involved."
+}

@@ -94,6 +94,8 @@ createServer({ key: readFileSync(keyFile), cert: readFileSync(certFile) }, (req,
     "cache-control": file.endsWith("sw.js") || file.endsWith("index.html") ? "no-cache" : "public, max-age=31536000, immutable",
     "x-content-type-options": "nosniff",
     "referrer-policy": "no-referrer",
+    "x-frame-options": "DENY",
+    "permissions-policy": "camera=(self), microphone=(), geolocation=()",
   });
   res.end(req.method === "HEAD" ? undefined : readFileSync(file));
 }).listen(port, host, () => {

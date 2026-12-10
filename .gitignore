@@ -9,3 +9,4 @@ artifacts/tmp/
 !artifacts/demo/*.y4m
 .vite/
 .cert/
+!artifacts/test-results/

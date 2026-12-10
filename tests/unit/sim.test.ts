@@ -233,3 +233,30 @@ describe("optical simulation, end to end", () => {
     expect(r).toMatchObject({ success: false, verified: false, goodputBps: 0 });
   });
 });
+
+describe("animated GIF container", () => {
+  it("round-trips QR frames and a worst-case noise frame exactly", async () => {
+    const { decodeGif, encodeGif } = await import("@photon/sim");
+    const rng = new Rng(21);
+    const packets = Array.from({ length: 5 }, () => rng.bytes(700));
+    const frames = packets.map((p) => rasterize(encodeFrame(p, { version: 20, ecc: "L", encoding: "binary" }), 3));
+    // Random pixels force LZW dictionary resets (more than 4096 codes).
+    frames.push({
+      width: frames[0]!.width,
+      height: frames[0]!.height,
+      data: Uint8Array.from({ length: frames[0]!.data.length }, () => (rng.int(2) ? 255 : 0)),
+    });
+    const gif = encodeGif(frames, 10);
+    expect(String.fromCharCode(...gif.subarray(0, 6))).toBe("GIF89a");
+    const back = decodeGif(gif);
+    expect(back.fps).toBe(10);
+    expect(back.frames).toHaveLength(frames.length);
+    back.frames.forEach((f, i) => expect(Buffer.from(f.data).equals(Buffer.from(frames[i]!.data))).toBe(true));
+    const decoded = await decodeImage(grayToRgba(back.frames[2]!), DEFAULT_DECODER);
+    expect(Buffer.from(decoded[0]!.packet).equals(Buffer.from(packets[2]!))).toBe(true);
+  });
+  it("rejects files that are not GIFs", async () => {
+    const { decodeGif } = await import("@photon/sim");
+    expect(() => decodeGif(new Uint8Array(40))).toThrow(/not a GIF/);
+  });
+});

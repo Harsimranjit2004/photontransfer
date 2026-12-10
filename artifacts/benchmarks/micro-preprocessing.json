@@ -1,0 +1,352 @@
+[
+ {
+  "scene": "baseline 720p",
+  "preprocessing": "none (full frame)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 1.03,
+  "decode_ms_mean": 2.34,
+  "total_ms_mean": 3.36
+ },
+ {
+  "scene": "baseline 720p",
+  "preprocessing": "crop to tracked region (+12% margin)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 0.69,
+  "decode_ms_mean": 1.52,
+  "total_ms_mean": 2.22
+ },
+ {
+  "scene": "baseline 720p",
+  "preprocessing": "2x box downsample",
+  "frames": 30,
+  "decoded": 29,
+  "decode_rate": 0.967,
+  "preprocess_ms_mean": 0.54,
+  "decode_ms_mean": 0.78,
+  "total_ms_mean": 1.32
+ },
+ {
+  "scene": "baseline 720p",
+  "preprocessing": "contrast stretch (1st-99th percentile)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 8.5,
+  "decode_ms_mean": 2.33,
+  "total_ms_mean": 10.83
+ },
+ {
+  "scene": "baseline 720p",
+  "preprocessing": "3x3 unsharp mask",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 2.93,
+  "decode_ms_mean": 2.95,
+  "total_ms_mean": 5.89
+ },
+ {
+  "scene": "rotated 90 deg",
+  "preprocessing": "none (full frame)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 0.93,
+  "decode_ms_mean": 2.3,
+  "total_ms_mean": 3.23
+ },
+ {
+  "scene": "rotated 90 deg",
+  "preprocessing": "crop to tracked region (+12% margin)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 0.61,
+  "decode_ms_mean": 1.49,
+  "total_ms_mean": 2.1
+ },
+ {
+  "scene": "rotated 90 deg",
+  "preprocessing": "2x box downsample",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 0.52,
+  "decode_ms_mean": 0.79,
+  "total_ms_mean": 1.31
+ },
+ {
+  "scene": "rotated 90 deg",
+  "preprocessing": "contrast stretch (1st-99th percentile)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 6.9,
+  "decode_ms_mean": 2.32,
+  "total_ms_mean": 9.22
+ },
+ {
+  "scene": "rotated 90 deg",
+  "preprocessing": "3x3 unsharp mask",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 2.72,
+  "decode_ms_mean": 2.94,
+  "total_ms_mean": 5.67
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg (corners cut off by the frame)",
+  "preprocessing": "none (full frame)",
+  "frames": 30,
+  "decoded": 0,
+  "decode_rate": 0,
+  "preprocess_ms_mean": 0.98,
+  "decode_ms_mean": 2.25,
+  "total_ms_mean": 3.23
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg (corners cut off by the frame)",
+  "preprocessing": "crop to tracked region (+12% margin)",
+  "frames": 30,
+  "decoded": 0,
+  "decode_rate": 0,
+  "preprocess_ms_mean": 0.76,
+  "decode_ms_mean": 1.68,
+  "total_ms_mean": 2.44
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg (corners cut off by the frame)",
+  "preprocessing": "2x box downsample",
+  "frames": 30,
+  "decoded": 0,
+  "decode_rate": 0,
+  "preprocess_ms_mean": 0.48,
+  "decode_ms_mean": 0.54,
+  "total_ms_mean": 1.02
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg (corners cut off by the frame)",
+  "preprocessing": "contrast stretch (1st-99th percentile)",
+  "frames": 30,
+  "decoded": 0,
+  "decode_rate": 0,
+  "preprocess_ms_mean": 7.05,
+  "decode_ms_mean": 2.25,
+  "total_ms_mean": 9.31
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg (corners cut off by the frame)",
+  "preprocessing": "3x3 unsharp mask",
+  "frames": 30,
+  "decoded": 0,
+  "decode_rate": 0,
+  "preprocess_ms_mean": 2.83,
+  "decode_ms_mean": 2.91,
+  "total_ms_mean": 5.73
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",
+  "preprocessing": "none (full frame)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 0.96,
+  "decode_ms_mean": 2.57,
+  "total_ms_mean": 3.54
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",
+  "preprocessing": "crop to tracked region (+12% margin)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 0.54,
+  "decode_ms_mean": 1.34,
+  "total_ms_mean": 1.87
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",
+  "preprocessing": "2x box downsample",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 0.48,
+  "decode_ms_mean": 0.76,
+  "total_ms_mean": 1.24
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",
+  "preprocessing": "contrast stretch (1st-99th percentile)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 8.39,
+  "decode_ms_mean": 2.56,
+  "total_ms_mean": 10.95
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",
+  "preprocessing": "3x3 unsharp mask",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 2.36,
+  "decode_ms_mean": 3.37,
+  "total_ms_mean": 5.73
+ },
+ {
+  "scene": "defocus sigma 1.5 px",
+  "preprocessing": "none (full frame)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 0.95,
+  "decode_ms_mean": 2.33,
+  "total_ms_mean": 3.28
+ },
+ {
+  "scene": "defocus sigma 1.5 px",
+  "preprocessing": "crop to tracked region (+12% margin)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 0.62,
+  "decode_ms_mean": 1.51,
+  "total_ms_mean": 2.13
+ },
+ {
+  "scene": "defocus sigma 1.5 px",
+  "preprocessing": "2x box downsample",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 0.47,
+  "decode_ms_mean": 0.78,
+  "total_ms_mean": 1.26
+ },
+ {
+  "scene": "defocus sigma 1.5 px",
+  "preprocessing": "contrast stretch (1st-99th percentile)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 8.05,
+  "decode_ms_mean": 2.31,
+  "total_ms_mean": 10.36
+ },
+ {
+  "scene": "defocus sigma 1.5 px",
+  "preprocessing": "3x3 unsharp mask",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 2.57,
+  "decode_ms_mean": 2.94,
+  "total_ms_mean": 5.51
+ },
+ {
+  "scene": "dark, low contrast",
+  "preprocessing": "none (full frame)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 0.95,
+  "decode_ms_mean": 2.37,
+  "total_ms_mean": 3.32
+ },
+ {
+  "scene": "dark, low contrast",
+  "preprocessing": "crop to tracked region (+12% margin)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 0.62,
+  "decode_ms_mean": 1.53,
+  "total_ms_mean": 2.15
+ },
+ {
+  "scene": "dark, low contrast",
+  "preprocessing": "2x box downsample",
+  "frames": 30,
+  "decoded": 29,
+  "decode_rate": 0.967,
+  "preprocess_ms_mean": 0.47,
+  "decode_ms_mean": 0.79,
+  "total_ms_mean": 1.26
+ },
+ {
+  "scene": "dark, low contrast",
+  "preprocessing": "contrast stretch (1st-99th percentile)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 9.23,
+  "decode_ms_mean": 2.85,
+  "total_ms_mean": 12.08
+ },
+ {
+  "scene": "dark, low contrast",
+  "preprocessing": "3x3 unsharp mask",
+  "frames": 30,
+  "decoded": 29,
+  "decode_rate": 0.967,
+  "preprocess_ms_mean": 2.31,
+  "decode_ms_mean": 3.11,
+  "total_ms_mean": 5.42
+ },
+ {
+  "scene": "uneven: far (fills 45%), 1080p",
+  "preprocessing": "none (full frame)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 2.19,
+  "decode_ms_mean": 5.92,
+  "total_ms_mean": 8.11
+ },
+ {
+  "scene": "uneven: far (fills 45%), 1080p",
+  "preprocessing": "crop to tracked region (+12% margin)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 0.48,
+  "decode_ms_mean": 1.12,
+  "total_ms_mean": 1.6
+ },
+ {
+  "scene": "uneven: far (fills 45%), 1080p",
+  "preprocessing": "2x box downsample",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 1.05,
+  "decode_ms_mean": 1.24,
+  "total_ms_mean": 2.29
+ },
+ {
+  "scene": "uneven: far (fills 45%), 1080p",
+  "preprocessing": "contrast stretch (1st-99th percentile)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 18.03,
+  "decode_ms_mean": 5.89,
+  "total_ms_mean": 23.92
+ },
+ {
+  "scene": "uneven: far (fills 45%), 1080p",
+  "preprocessing": "3x3 unsharp mask",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "preprocess_ms_mean": 4.85,
+  "decode_ms_mean": 7.66,
+  "total_ms_mean": 12.51
+ }
+]

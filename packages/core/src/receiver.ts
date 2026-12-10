@@ -201,12 +201,25 @@ export class Receiver {
         return this.reject("malformed", (e as Error).message);
       }
       const bad = this.checkMeta(m, meta);
-      if (bad) return this.reject("over-limit", bad);
+      if (bad) return this.reject(bad.startsWith("declared") ? "malformed" : "over-limit", bad);
+    }
+    // Working memory the decoders would need, from the manifest alone. A hostile manifest can
+    // describe thousands of maximum-size blocks of one-byte symbols; refuse it before allocating.
+    const plan = makePlan(m.transferLength, m.symbolSize, m.maxBlockSymbols);
+    const symbolBytes = Math.ceil(m.symbolSize / 4) * 4;
+    let need = 0;
+    for (let b = 0; b < plan.blockCount; b++) {
+      const K = plan.blockK[b]!;
+      need += K * (symbolBytes + Math.ceil(K / 32) * 4 + 8);
+    }
+    const ceiling = this.limits.maxDecoderBytes ?? Math.max(32 * 1024 * 1024, 4 * this.limits.maxTransferBytes);
+    if (need > ceiling) {
+      return this.reject("over-limit", `decoding this transfer would need about ${Math.ceil(need / 2 ** 20)} MiB of working memory, above the receiver limit`);
     }
     this.manifest = m;
     this.manifestRaw = raw.slice();
     this.meta = meta;
-    this.plan = makePlan(m.transferLength, m.symbolSize, m.maxBlockSymbols);
+    this.plan = plan;
     this.decoders = new Array(this.plan.blockCount).fill(null);
     this.blockProgress = new Uint32Array(this.plan.blockCount);
     this.counts.manifests++;
@@ -305,7 +318,10 @@ export class Receiver {
       meta = decodeMeta(await aesGcmDecrypt(key, NONCE_META, m.metaBytes, manifestAad(m)));
     } catch (e) {
       if (e instanceof AuthenticationError) return false;
-      throw e;
+      // The tag verified, so the sender really produced metadata this receiver cannot read.
+      const msg = `unreadable file metadata: ${(e as Error).message}`;
+      this.fail(msg);
+      throw new IntegrityError(msg);
     }
     const bad = this.checkMeta(m, meta);
     if (bad) {

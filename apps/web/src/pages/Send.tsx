@@ -169,8 +169,12 @@ export function Send() {
         setActualFps((shownInWindow * 1000) / (now - windowStart));
         shownInWindow = 0;
         windowStart = now;
-        setElapsed((e) => e + (now - started - base) / 1000);
+      }
+      if (now - started - base >= 200) {
+        // Compute the increment before scheduling the update: the updater runs later, after `base` has moved.
+        const delta = (now - started - base) / 1000;
         base = now - started;
+        setElapsed((e) => e + delta);
       }
       requestAnimationFrame(tick);
     };
@@ -257,16 +261,16 @@ export function Send() {
         <div className="send-layout">
           <div ref={stage} className={`stage ${fs ? "fs" : ""}`} data-testid="stage">
             <QrCanvas modules={frame?.modules ?? null} size={info.modules} box={box} />
-            <div className="fs-bar">
-              <button className="btn" onClick={toggleFs}>
-                {fs ? "Exit full screen" : "Full screen"}
-              </button>
-              {fs && (
+            {fs && (
+              <div className="fs-bar">
+                <button className="btn" onClick={toggleFs}>
+                  Exit full screen
+                </button>
                 <button className="btn" onClick={phase === "sending" ? pause : resume}>
                   {phase === "sending" ? "Pause" : "Resume"}
                 </button>
-              )}
-            </div>
+              </div>
+            )}
           </div>
           <div className="stack">
             <div className="row">

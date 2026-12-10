@@ -1,0 +1,142 @@
+[
+ {
+  "transport": "sequential",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 1.3,
+  "success": "0/50",
+  "success_rate": 0
+ },
+ {
+  "transport": "sequential",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 1.4,
+  "success": "0/50",
+  "success_rate": 0
+ },
+ {
+  "transport": "sequential",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 1.5,
+  "success": "0/50",
+  "success_rate": 0
+ },
+ {
+  "transport": "sequential",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 2,
+  "success": "1/50",
+  "success_rate": 0.02
+ },
+ {
+  "transport": "sequential",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 3,
+  "success": "19/50",
+  "success_rate": 0.38
+ },
+ {
+  "transport": "rlf (default)",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 1.3,
+  "success": "34/50",
+  "success_rate": 0.68
+ },
+ {
+  "transport": "rlf (default)",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 1.4,
+  "success": "50/50",
+  "success_rate": 1
+ },
+ {
+  "transport": "rlf (default)",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 1.5,
+  "success": "50/50",
+  "success_rate": 1
+ },
+ {
+  "transport": "rlf (default)",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 2,
+  "success": "50/50",
+  "success_rate": 1
+ },
+ {
+  "transport": "rlf (default)",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 3,
+  "success": "50/50",
+  "success_rate": 1
+ },
+ {
+  "transport": "lt + gauss",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 1.3,
+  "success": "1/50",
+  "success_rate": 0.02
+ },
+ {
+  "transport": "lt + gauss",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 1.4,
+  "success": "1/50",
+  "success_rate": 0.02
+ },
+ {
+  "transport": "lt + gauss",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 1.5,
+  "success": "7/50",
+  "success_rate": 0.14
+ },
+ {
+  "transport": "lt + gauss",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 2,
+  "success": "49/50",
+  "success_rate": 0.98
+ },
+ {
+  "transport": "lt + gauss",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 3,
+  "success": "50/50",
+  "success_rate": 1
+ },
+ {
+  "transport": "lt + peeling",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 1.3,
+  "success": "1/50",
+  "success_rate": 0.02
+ },
+ {
+  "transport": "lt + peeling",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 1.4,
+  "success": "1/50",
+  "success_rate": 0.02
+ },
+ {
+  "transport": "lt + peeling",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 1.5,
+  "success": "6/50",
+  "success_rate": 0.12
+ },
+ {
+  "transport": "lt + peeling",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 2,
+  "success": "49/50",
+  "success_rate": 0.98
+ },
+ {
+  "transport": "lt + peeling",
+  "loss": "20% random",
+  "budget_frames_per_symbol": 3,
+  "success": "50/50",
+  "success_rate": 1
+ }
+]

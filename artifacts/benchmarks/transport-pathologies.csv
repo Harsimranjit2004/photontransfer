@@ -1,0 +1,29 @@
+transport,condition,trials,success,source_symbols,frames_per_symbol_median,frames_per_symbol_p95,frames_per_symbol_max,ideal_frames_per_symbol,efficiency_vs_ideal,reception_overhead_median_pct,reception_overhead_p95_pct,decode_ms_median,encode_ms_median,frames_per_symbol_after_join_median
+sequential,duplicates 30%,30,30/30,103,3.15,4.806,5.524,1.25,0.397,210.68,375.44,0.6,0.5,3.15
+rlf (default),duplicates 30%,30,30/30,103,1.33,1.427,1.437,1.25,0.94,31.07,38.93,0.5,0.4,1.33
+lt + gauss,duplicates 30%,30,30/30,103,1.748,2.045,2.078,1.25,0.715,76.21,104.51,0.5,0.3,1.748
+lt + peeling,duplicates 30%,30,30/30,103,1.748,2.045,2.078,1.25,0.715,78.16,104.51,0.5,0.3,1.748
+sequential,reordering window 16,30,30/30,103,3.655,5.875,6.398,1.25,0.342,181.55,343.93,0.6,0.5,3.655
+rlf (default),reordering window 16,30,30/30,103,1.359,1.522,1.65,1.25,0.92,3.88,11.7,0.4,0.4,1.359
+lt + gauss,reordering window 16,30,30/30,103,1.811,2.152,2.359,1.25,0.69,47.09,64.08,0.5,0.4,1.811
+lt + peeling,reordering window 16,30,30/30,103,1.811,2.152,2.359,1.25,0.69,47.09,64.08,0.4,0.4,1.811
+sequential,corruption 10% (bit flips),30,30/30,103,4.417,5.972,6.049,1.25,0.283,205.83,300.73,0.9,0.6,4.417
+rlf (default),corruption 10% (bit flips),30,30/30,103,1.466,1.574,1.612,1.25,0.853,0.97,5.39,0.7,0.5,1.466
+lt + gauss,corruption 10% (bit flips),30,30/30,103,1.922,2.196,2.34,1.25,0.65,32.52,49.08,0.6,0.4,1.922
+lt + peeling,corruption 10% (bit flips),30,30/30,103,1.951,2.196,2.34,1.25,0.641,33.98,49.08,0.6,0.4,1.951
+sequential,late join after K/2 frames,30,30/30,103,4.131,5.017,6.66,1.25,0.303,177.18,247.67,0.8,0.6,3.636
+rlf (default),late join after K/2 frames,30,30/30,103,1.796,1.92,1.951,1.25,0.696,0.97,3.88,0.8,0.8,1.301
+lt + gauss,late join after K/2 frames,30,30/30,103,2.049,2.28,2.592,1.25,0.61,19.42,39.27,0.6,0.4,1.553
+lt + peeling,late join after K/2 frames,30,30/30,103,2.15,2.44,2.592,1.25,0.581,26.7,48.11,0.6,0.4,1.655
+sequential,late join after 3K frames (repair only),30,30/30,103,6.558,7.857,8.078,1.25,0.191,166.99,271.5,0.5,0.9,3.558
+rlf (default),late join after 3K frames (repair only),30,30/30,103,4.34,4.404,4.417,1.25,0.288,1.46,3.98,1,2.8,1.34
+lt + gauss,late join after 3K frames (repair only),30,30/30,103,4.383,4.466,5.359,1.25,0.285,3.88,15.29,0.6,1,1.383
+lt + peeling,late join after 3K frames (repair only),30,30/30,103,4.718,5.258,5.359,1.25,0.265,34.47,59.95,0.6,1.1,1.718
+sequential,interruption of K frames at K/2,30,30/30,103,4.248,5.402,6.097,1.25,0.294,149.51,234.71,0.5,0.6,4.248
+rlf (default),interruption of K frames at K/2,30,30/30,103,2.33,2.394,2.456,1.25,0.536,0.97,3.88,0.7,1.2,2.33
+lt + gauss,interruption of K frames at K/2,30,30/30,103,2.519,2.968,3.146,1.25,0.496,16.02,50.58,0.4,0.5,2.519
+lt + peeling,interruption of K frames at K/2,30,30/30,103,2.636,3.028,3.146,1.25,0.474,27.67,53.06,0.5,0.6,2.636
+sequential,everything at once,30,30/30,103,4.374,8.029,11.456,1.429,0.327,233.98,425.92,0.7,0.6,4.209
+rlf (default),everything at once,30,30/30,103,1.854,2.21,2.524,1.429,0.77,25.24,31.6,0.7,0.8,1.689
+lt + gauss,everything at once,30,30/30,103,2.296,2.862,2.932,1.429,0.622,52.43,90.73,0.5,0.5,2.131
+lt + peeling,everything at once,30,30/30,103,2.335,2.897,2.932,1.429,0.612,62.62,90.73,0.5,0.5,2.17

@@ -1,6 +1,6 @@
 /** User settings, persisted locally. Nothing here ever leaves the device. */
 import { PROFILES, type Ecc, type FrameEncoding, type Profile } from "@photon/qr";
-import type { TransportName } from "@photon/core";
+import { DEFAULT_MANIFEST_INTERVAL, type TransportName } from "@photon/core";
 import { useSyncExternalStore } from "react";
 
 export interface Settings {
@@ -36,7 +36,7 @@ export const DEFAULTS: Settings = {
   transport: "rlf",
   maxBlockSymbols: 1024,
   compression: "auto",
-  manifestInterval: 24,
+  manifestInterval: DEFAULT_MANIFEST_INTERVAL,
   autoStopPasses: 0,
   assumedLoss: 0.25,
   cameraResolution: 720,

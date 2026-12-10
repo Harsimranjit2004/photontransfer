@@ -1,0 +1,62 @@
+[
+ {
+  "config": "Compatibility (12-M)",
+  "modules": 65,
+  "payload_bytes": 271,
+  "header_overhead_pct": 5.57,
+  "source_packet_us": 1,
+  "repair_packet_us_K1024": 20.1,
+  "qr_encode_ms": 3.26,
+  "rasterize_ms": 0.1,
+  "sender_frames_per_second_possible": 295,
+  "profile_fps": 8,
+  "clean_decode_ms_median": 0.42,
+  "clean_decode_ms_p95": 1.17,
+  "clean_decoded": "20/20"
+ },
+ {
+  "config": "Balanced (22-L)",
+  "modules": 105,
+  "payload_bytes": 987,
+  "header_overhead_pct": 1.6,
+  "source_packet_us": 1.6,
+  "repair_packet_us_K1024": 63.1,
+  "qr_encode_ms": 8.69,
+  "rasterize_ms": 0.27,
+  "sender_frames_per_second_possible": 111,
+  "profile_fps": 12,
+  "clean_decode_ms_median": 0.77,
+  "clean_decode_ms_p95": 0.85,
+  "clean_decoded": "20/20"
+ },
+ {
+  "config": "High performance (32-L)",
+  "modules": 145,
+  "payload_bytes": 1936,
+  "header_overhead_pct": 0.82,
+  "source_packet_us": 4.7,
+  "repair_packet_us_K1024": 134.8,
+  "qr_encode_ms": 16.66,
+  "rasterize_ms": 0.51,
+  "sender_frames_per_second_possible": 58,
+  "profile_fps": 15,
+  "clean_decode_ms_median": 1.43,
+  "clean_decode_ms_p95": 1.77,
+  "clean_decoded": "20/20"
+ },
+ {
+  "config": "40-L (maximum density)",
+  "modules": 177,
+  "payload_bytes": 2937,
+  "header_overhead_pct": 0.54,
+  "source_packet_us": 4,
+  "repair_packet_us_K1024": 186.2,
+  "qr_encode_ms": 24.85,
+  "rasterize_ms": 0.81,
+  "sender_frames_per_second_possible": 39,
+  "profile_fps": null,
+  "clean_decode_ms_median": 2.06,
+  "clean_decode_ms_p95": 2.18,
+  "clean_decoded": "20/20"
+ }
+]

@@ -1,6 +1,6 @@
 /**
  * QR Code (ISO/IEC 18004 Model 2) capacity arithmetic. Table values are the
- * standard's block structure; `tests/qr-capacity.test.ts` checks every
+ * standard's block structure; `tests/unit/qr.test.ts` checks every
  * version/level against the actual encoder.
  */
 export type Ecc = "L" | "M" | "Q" | "H";

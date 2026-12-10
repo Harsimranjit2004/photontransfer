@@ -52,9 +52,9 @@ export function SettingsPage() {
             </select>
           </label>
           <label className="field">
-            Largest file to accept (MiB)
+            Largest transmission to accept (MiB)
             <input type="number" min={1} max={1024} value={s.maxReceiveMiB} onChange={num("maxReceiveMiB", 1, 1024)} data-testid="max-receive" />
-            <span className="hint">Protects memory. Larger transmissions are ignored.</span>
+            <span className="hint">Protects memory. Larger transmissions are ignored; a compressed file may expand to at most four times this.</span>
           </label>
         </div>
       </section>
@@ -89,7 +89,16 @@ export function SettingsPage() {
       <section className="panel stack">
         <h3>Privacy</h3>
         <label className="check">
-          <input type="checkbox" checked={s.history} onChange={(e) => updateSettings({ history: e.target.checked })} data-testid="history-toggle" />
+          <input
+            type="checkbox"
+            checked={s.history}
+            onChange={(e) => {
+              // Turning history off also forgets what was kept.
+              if (!e.target.checked) clearHistory();
+              updateSettings({ history: e.target.checked });
+            }}
+            data-testid="history-toggle"
+          />
           <span>
             Keep a list of transfers on this device
             <br />

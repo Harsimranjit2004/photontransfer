@@ -95,6 +95,37 @@ describe("loss, reordering, duplication, late join", () => {
     expect(rx.status.symbolsRecovered).toBe(23);
     expect(rx.status.packets.buffered).toBe(0);
   });
+  it("survives periodic capture patterns that would hide a manifest sent on a fixed beat", async () => {
+    // A camera slightly slower than the display sees only some residues of the frame index.
+    // Model: of every `period` frames, only `keep` specific ones ever arrive.
+    const f = bytes(30_000, 5);
+    for (const [period, visible] of [
+      [2, [1]],
+      [3, [1, 2]],
+      [4, [1, 2, 3]],
+      [4, [1, 3]],
+      [5, [2, 3]],
+      [6, [1, 5]],
+      [8, [3, 4, 5]],
+    ] as Array<[number, number[]]>) {
+      for (const maxBlockSymbols of [1024, 16]) {
+        const s = await createSender(f, { ...BASE, symbolSize: 500, maxBlockSymbols });
+        const rx = new Receiver();
+        const limit = Math.ceil((s.plan.totalSymbols * period * 1.6) / visible.length) + 8 * period * s.plan.blockCount;
+        let n = 0;
+        for (; n < limit && !rx.assembled; n++) if (visible.includes(n % period)) rx.push(s.frame(n).bytes);
+        expect(rx.assembled, `period ${period}, visible ${visible}, K_max ${maxBlockSymbols}: not done after ${n} frames`).toBe(true);
+        expect(bytesEqual((await rx.finalize()).bytes, f)).toBe(true);
+      }
+    }
+  });
+  it("still stalls with a composite manifest interval on the matching beat (why the default is prime)", async () => {
+    const s = await createSender(bytes(5000, 6), { ...BASE, symbolSize: 500, manifestInterval: 24 });
+    const rx = new Receiver();
+    for (let n = 0; n < 2000; n++) if (n % 4 !== 0) rx.push(s.frame(n).bytes);
+    expect(rx.status.state).toBe("buffering"); // every manifest fell on a hidden frame
+    expect(rx.assembled).toBe(false);
+  });
   it("meets the acceptance goal: 20% random loss, 40 seeds, within a 1.4x budget", async () => {
     const f = bytes(100 * 1024, 99);
     for (let seed = 0; seed < 40; seed++) {

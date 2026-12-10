@@ -1,0 +1,21 @@
+transport,loss,budget_frames_per_symbol,success,success_rate
+sequential,20% random,1.3,0/50,0
+sequential,20% random,1.4,0/50,0
+sequential,20% random,1.5,0/50,0
+sequential,20% random,2,1/50,0.02
+sequential,20% random,3,19/50,0.38
+rlf (default),20% random,1.3,34/50,0.68
+rlf (default),20% random,1.4,50/50,1
+rlf (default),20% random,1.5,50/50,1
+rlf (default),20% random,2,50/50,1
+rlf (default),20% random,3,50/50,1
+lt + gauss,20% random,1.3,1/50,0.02
+lt + gauss,20% random,1.4,1/50,0.02
+lt + gauss,20% random,1.5,7/50,0.14
+lt + gauss,20% random,2,49/50,0.98
+lt + gauss,20% random,3,50/50,1
+lt + peeling,20% random,1.3,1/50,0.02
+lt + peeling,20% random,1.4,1/50,0.02
+lt + peeling,20% random,1.5,6/50,0.12
+lt + peeling,20% random,2,49/50,0.98
+lt + peeling,20% random,3,50/50,1

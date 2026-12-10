@@ -74,7 +74,7 @@ export async function buildVectors(): Promise<Record<string, unknown>> {
   const invalid = [
     { name: "bad magic", hex: mutate(good, 0, "51") },
     { name: "unsupported version 2", hex: mutate(good, 1, "21") },
-    { name: "flipped payload bit (CRC mismatch)", hex: mutate(good, 20, good.slice(40, 42) === "00" ? "01" : "00") },
+    { name: "corrupted payload byte (CRC mismatch)", hex: mutate(good, 20, good.slice(40, 42) === "00" ? "01" : "00") },
     { name: "truncated", hex: good.slice(0, 16) },
     { name: "empty", hex: "" },
   ].map((v) => {

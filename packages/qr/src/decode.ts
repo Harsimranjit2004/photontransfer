@@ -19,7 +19,7 @@ export interface DecoderOptions {
   binarizer: "LocalAverage" | "GlobalHistogram";
 }
 
-/** Tuned by benchmarks/optical-sweep.ts; see docs/research/RESEARCH_REPORT.md. */
+/** Tuned by benchmarks/micro.ts (decoder options); see docs/research/RESEARCH_REPORT.md. */
 export const DEFAULT_DECODER: DecoderOptions = {
   tryHarder: true,
   tryRotate: true,

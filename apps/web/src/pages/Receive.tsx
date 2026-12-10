@@ -45,7 +45,9 @@ export function Receive() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<ReceiverStatus | null>(null);
-  const [scan, setScan] = useState<{ locked: boolean; decodeMs: number; qr: string | null; fps: number; roi: boolean } | null>(null);
+  const [scan, setScan] = useState<{ locked: boolean; decodeMs: number; qr: string | null; fps: number; roi: boolean; width: number; height: number } | null>(
+    null,
+  );
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
   const [deviceId, setDeviceId] = useState<string>("");
   const [password, setPassword] = useState("");
@@ -118,7 +120,15 @@ export function Receive() {
           sc.n = 0;
           sc.t = now;
         }
-        setScan((prev) => ({ locked: m.found > 0, decodeMs: m.decodeMs, qr: m.qr, fps: fps || prev?.fps || 0, roi: m.usedRoi }));
+        setScan((prev) => ({
+          locked: m.found > 0,
+          decodeMs: m.decodeMs,
+          qr: m.qr ?? prev?.qr ?? null,
+          fps: fps || prev?.fps || 0,
+          roi: m.usedRoi,
+          width: m.frameWidth,
+          height: m.frameHeight,
+        }));
         drawOverlay(m);
         setStatus(m.status);
         const st = m.status;
@@ -398,6 +408,15 @@ export function Receive() {
                     {s.packets.rejected} rejected, {s.packets.foreign} from other sessions
                   </td>
                 </tr>
+                {scan && (
+                  <tr>
+                    <th>Camera</th>
+                    <td data-testid="camera-details">
+                      {scan.width} x {scan.height} pixels, {scan.fps.toFixed(0)} frames scanned per second, {scan.decodeMs.toFixed(0)} ms per frame
+                      {scan.qr ? `, code ${scan.qr}` : ""}
+                    </td>
+                  </tr>
+                )}
                 <tr>
                   <th>Reception overhead</th>
                   <td>

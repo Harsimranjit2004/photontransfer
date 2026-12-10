@@ -1,0 +1,43 @@
+scene,decoder,frames,decoded,decode_rate,ms_mean,ms_p95,decoded_frames_per_cpu_second
+baseline 720p,default (tryHarder+rotate+downscale),30,30,1,2.4,2.64,416
+baseline 720p,fast (all search options off),30,30,1,2.01,2.08,498
+baseline 720p,default without tryHarder,30,30,1,2.13,2.2,469
+baseline 720p,default without tryRotate,30,30,1,2.32,2.38,432
+baseline 720p,default without tryDownscale,30,30,1,2.19,2.26,457
+baseline 720p,default + GlobalHistogram binarizer,30,26,0.867,1.7,2.4,510
+rotated 90 deg,default (tryHarder+rotate+downscale),30,30,1,2.33,2.42,429
+rotated 90 deg,fast (all search options off),30,30,1,2.01,2.06,498
+rotated 90 deg,default without tryHarder,30,30,1,2.11,2.19,474
+rotated 90 deg,default without tryRotate,30,30,1,2.29,2.37,436
+rotated 90 deg,default without tryDownscale,30,30,1,2.17,2.24,460
+rotated 90 deg,default + GlobalHistogram binarizer,30,25,0.833,1.65,2.19,507
+rotated 30 deg + yaw 25 deg (corners cut off by the frame),default (tryHarder+rotate+downscale),30,0,0,2.28,2.38,0
+rotated 30 deg + yaw 25 deg (corners cut off by the frame),fast (all search options off),30,0,0,1.77,1.85,0
+rotated 30 deg + yaw 25 deg (corners cut off by the frame),default without tryHarder,30,0,0,2.03,2.08,0
+rotated 30 deg + yaw 25 deg (corners cut off by the frame),default without tryRotate,30,0,0,2.25,2.33,0
+rotated 30 deg + yaw 25 deg (corners cut off by the frame),default without tryDownscale,30,0,0,1.98,2.07,0
+rotated 30 deg + yaw 25 deg (corners cut off by the frame),default + GlobalHistogram binarizer,30,0,0,1.35,1.44,0
+"rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",default (tryHarder+rotate+downscale),30,30,1,2.59,2.75,386
+"rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",fast (all search options off),30,30,1,2.14,2.23,468
+"rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",default without tryHarder,30,30,1,2.24,2.32,447
+"rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",default without tryRotate,30,30,1,2.54,2.65,394
+"rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",default without tryDownscale,30,30,1,2.42,2.55,413
+"rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",default + GlobalHistogram binarizer,30,30,1,1.48,1.52,677
+defocus sigma 1.5 px,default (tryHarder+rotate+downscale),30,30,1,2.33,2.4,429
+defocus sigma 1.5 px,fast (all search options off),30,30,1,1.99,2.05,502
+defocus sigma 1.5 px,default without tryHarder,30,30,1,2.1,2.16,475
+defocus sigma 1.5 px,default without tryRotate,30,30,1,2.29,2.36,436
+defocus sigma 1.5 px,default without tryDownscale,30,30,1,2.18,2.25,460
+defocus sigma 1.5 px,default + GlobalHistogram binarizer,30,24,0.8,1.66,2.37,483
+"dark, low contrast",default (tryHarder+rotate+downscale),30,30,1,2.37,2.47,422
+"dark, low contrast",fast (all search options off),30,29,0.967,2,2.07,484
+"dark, low contrast",default without tryHarder,30,30,1,2.14,2.22,468
+"dark, low contrast",default without tryRotate,30,30,1,2.32,2.39,431
+"dark, low contrast",default without tryDownscale,30,29,0.967,2.19,2.27,441
+"dark, low contrast",default + GlobalHistogram binarizer,30,25,0.833,1.62,2.06,513
+"uneven: far (fills 45%), 1080p",default (tryHarder+rotate+downscale),30,30,1,5.93,6.18,169
+"uneven: far (fills 45%), 1080p",fast (all search options off),30,30,1,4.21,4.28,238
+"uneven: far (fills 45%), 1080p",default without tryHarder,30,30,1,4.51,4.61,222
+"uneven: far (fills 45%), 1080p",default without tryRotate,30,30,1,5.87,6.1,170
+"uneven: far (fills 45%), 1080p",default without tryDownscale,30,30,1,5.57,5.8,179
+"uneven: far (fills 45%), 1080p",default + GlobalHistogram binarizer,30,30,1,2.8,2.82,358

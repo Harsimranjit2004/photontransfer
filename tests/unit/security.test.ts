@@ -17,6 +17,7 @@ import {
   toHex,
   utf8,
 } from "@photon/core";
+import { encodeManifest, encodeMeta, PacketError } from "@photon/core";
 import { BASE, bytes, transfer } from "./helpers.ts";
 
 const FAST = { kdfIterations: 100_000 };
@@ -144,5 +145,83 @@ describe("file name sanitisation", () => {
     expect(sanitizeMime("text/html; charset=x")).toBe("application/octet-stream");
     expect(sanitizeMime("<script>")).toBe("application/octet-stream");
     expect(sanitizeMime("")).toBe("application/octet-stream");
+  });
+});
+
+describe("hostile manifests cannot make the receiver allocate without bound", () => {
+  const meta = (len: number) => encodeMeta({ originalLength: len, sha256: new Uint8Array(32), name: "x", mime: "" });
+  it("refuses a manifest describing thousands of maximum-size blocks of one-byte symbols", () => {
+    // 64 MiB of 1-byte symbols in 8192-symbol blocks: about 8 MiB of elimination matrix per block, 8192 blocks.
+    const len = 64 * 1024 * 1024;
+    const m = encodeManifest({
+      sessionId: 7,
+      flags: 0,
+      transport: "rlf",
+      compression: 0,
+      symbolSize: 1,
+      maxBlockSymbols: 8192,
+      transferLength: len,
+      metaBytes: meta(len),
+      extensions: [],
+    });
+    const rx = new Receiver();
+    const before = process.memoryUsage().arrayBuffers;
+    const r = rx.push(m);
+    expect(r).toMatchObject({ status: "rejected", reason: "over-limit" });
+    expect(rx.status.state).toBe("idle");
+    expect(process.memoryUsage().arrayBuffers - before).toBeLessThan(1 << 20);
+  });
+  it("accepts the largest ordinary transfer the default limits allow", () => {
+    const len = 64 * 1024 * 1024;
+    const m = encodeManifest({
+      sessionId: 8,
+      flags: 0,
+      transport: "rlf",
+      compression: 0,
+      symbolSize: 100,
+      maxBlockSymbols: 1024,
+      transferLength: len,
+      metaBytes: meta(len),
+      extensions: [],
+    });
+    expect(new Receiver().push(m).status).toBe("manifest");
+  });
+  it("honours an explicit decoder memory ceiling", () => {
+    const len = 1024 * 1024;
+    const m = encodeManifest({
+      sessionId: 9,
+      flags: 0,
+      transport: "rlf",
+      compression: 0,
+      symbolSize: 1000,
+      maxBlockSymbols: 1024,
+      transferLength: len,
+      metaBytes: meta(len),
+      extensions: [],
+    });
+    expect(new Receiver({ limits: { maxDecoderBytes: 512 * 1024 } }).push(m)).toMatchObject({ status: "rejected", reason: "over-limit" });
+    expect(new Receiver({ limits: { maxDecoderBytes: 4 * 1024 * 1024 } }).push(m).status).toBe("manifest");
+  });
+  it("rejects manifest packets larger than any optical frame could carry", () => {
+    const ext = Array.from({ length: 20 }, (_, i) => ({ type: i + 1, value: new Uint8Array(255) }));
+    const m = encodeManifest({
+      sessionId: 9,
+      flags: 0,
+      transport: "rlf",
+      compression: 0,
+      symbolSize: 100,
+      maxBlockSymbols: 64,
+      transferLength: 10,
+      metaBytes: meta(10),
+      extensions: ext,
+    });
+    expect(m.length).toBeGreaterThan(4112);
+    let code = "";
+    try {
+      parsePacket(m);
+    } catch (e) {
+      code = (e as PacketError).code;
+    }
+    expect(code).toBe("limit");
   });
 });

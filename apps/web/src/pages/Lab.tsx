@@ -24,7 +24,7 @@ import { runTransportTrial } from "@photon/sim/transport";
 import { useEffect, useMemo, useRef, useState } from "react";
 import wasmUrl from "zxing-wasm/reader/zxing_reader.wasm?url";
 import { QrCanvas } from "../components/QrCanvas.tsx";
-import { formatBytes, formatRate } from "../lib/format.ts";
+import { formatRate } from "../lib/format.ts";
 import { downloadText } from "../lib/save.ts";
 
 type Variant = { id: string; label: string; transport: TransportName; ltDecoder?: "gauss" | "peel"; color: string };
@@ -828,7 +828,7 @@ export default function Lab() {
       <div className="stack sm">
         <p className="eyebrow">Research laboratory</p>
         <h2>Measure and inspect the protocol</h2>
-        <p className="muted small">File size shown as {formatBytes(64 * 1024)} etc. Simulations are deterministic for a given seed.</p>
+        <p className="muted small">Everything here runs on this device. Simulations are deterministic for a given seed.</p>
       </div>
       <div className="tabs" role="tablist" aria-label="Lab tools">
         {TABS.map((t) => (

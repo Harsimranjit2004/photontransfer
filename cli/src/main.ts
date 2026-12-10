@@ -3,7 +3,7 @@
  * Every command accepts --json for machine-readable output on stdout.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -19,6 +19,7 @@ import {
   type Sender,
   type SenderOptions,
   type TransportName,
+  DEFAULT_MANIFEST_INTERVAL,
 } from "@photon/core";
 import {
   DEFAULT_DECODER,
@@ -32,7 +33,7 @@ import {
   type FrameEncoding,
   type FrameOptions,
 } from "@photon/qr";
-import { describeLoss, encodeGrayPng, IDEAL_POSE, runOpticalTrial, runTransportTrial, y4mFrame, y4mHeader, type LossSpec } from "@photon/sim";
+import { describeLoss, encodeGrayPng, IDEAL_POSE, runOpticalTrial, runTransportTrial, encodeGif, y4mFrame, y4mHeader, type LossSpec } from "@photon/sim";
 import { hasFfmpeg, imagesFrom, isPacketStream, readPacketStream, writePacketStream } from "./io.ts";
 
 const HELP = `photon - offline optical file transfer over animated QR codes
@@ -41,7 +42,7 @@ Usage: photon <command> [options]
 
 Commands
   encode <file> -o <out.potp>     Encode a file into a stream of protocol packets
-  render <file> -o <dir|out.y4m>  Render the transmission as QR frames (PNG) or video (Y4M; MP4 with ffmpeg)
+  render <file> -o <dir|out.gif|out.y4m>  Render the transmission as PNG frames, an animated GIF, or video (Y4M; MP4 with ffmpeg)
   decode <input> -o <dir>         Reconstruct a file from a .potp stream, PNG frames or a video
   scan <input> -o <dir>           Alias of decode, for recordings and frame directories
   inspect <packet|hex|.potp>      Show the header fields of protocol packets
@@ -55,8 +56,8 @@ Transmission options (encode, render, simulate)
   --transport <rlf|lt|seq>   Erasure code (default rlf)
   --block <n>                Max source symbols per block (default 1024)
   --compression <auto|none|deflate>
-  --password <text>          Encrypt with AES-256-GCM
-  --manifest-interval <n>    One manifest every n frames (default 24)
+  --password <text>          Encrypt with AES-256-GCM (or set PHOTON_PASSWORD)
+  --manifest-interval <n>    One manifest every n frames (default 23)
   --session <hex>            Fixed session id (reproducible output)
   --frames <n>               Frames to emit (default: one pass plus 30% repair)
   --scale <px>               Pixels per QR module when rendering (default 4)
@@ -72,38 +73,48 @@ General
   -h, --help
 `;
 
-const { values: opt, positionals } = parseArgs({
-  allowPositionals: true,
-  options: {
-    out: { type: "string", short: "o" },
-    profile: { type: "string" },
-    "qr-version": { type: "string" },
-    ecc: { type: "string" },
-    encoding: { type: "string" },
-    fps: { type: "string" },
-    transport: { type: "string" },
-    block: { type: "string" },
-    compression: { type: "string" },
-    password: { type: "string" },
-    "manifest-interval": { type: "string" },
-    session: { type: "string" },
-    frames: { type: "string" },
-    scale: { type: "string" },
-    canvas: { type: "string" },
-    size: { type: "string" },
-    loss: { type: "string" },
-    burst: { type: "string" },
-    trials: { type: "string" },
-    seed: { type: "string" },
-    budget: { type: "string" },
-    optical: { type: "boolean" },
-    "lt-decoder": { type: "string" },
-    smoke: { type: "boolean" },
-    json: { type: "boolean" },
-    force: { type: "boolean" },
-    help: { type: "boolean", short: "h" },
-  },
-});
+function parseCli() {
+  try {
+    return parseArgs({
+      allowPositionals: true,
+      options: {
+        out: { type: "string", short: "o" },
+        profile: { type: "string" },
+        "qr-version": { type: "string" },
+        ecc: { type: "string" },
+        encoding: { type: "string" },
+        fps: { type: "string" },
+        transport: { type: "string" },
+        block: { type: "string" },
+        compression: { type: "string" },
+        password: { type: "string" },
+        "manifest-interval": { type: "string" },
+        session: { type: "string" },
+        frames: { type: "string" },
+        scale: { type: "string" },
+        canvas: { type: "string" },
+        size: { type: "string" },
+        loss: { type: "string" },
+        burst: { type: "string" },
+        trials: { type: "string" },
+        seed: { type: "string" },
+        budget: { type: "string" },
+        optical: { type: "boolean" },
+        "lt-decoder": { type: "string" },
+        smoke: { type: "boolean" },
+        json: { type: "boolean" },
+        force: { type: "boolean" },
+        help: { type: "boolean", short: "h" },
+      },
+    });
+  } catch (e) {
+    process.stderr.write(`photon: ${(e as Error).message} (try --help)\n`);
+    process.exit(64);
+  }
+}
+const { values: opt, positionals } = parseCli();
+/** The password comes from --password or, to keep it out of the process list and shell history, PHOTON_PASSWORD. */
+const password: string | undefined = opt.password ?? process.env.PHOTON_PASSWORD;
 
 class UsageError extends Error {}
 
@@ -151,9 +162,9 @@ function config(): Config {
       maxPacketBytes: symbolSize + 16,
       maxBlockSymbols: int("block", 1024),
       compression,
-      password: opt.password,
-      manifestInterval: int("manifest-interval", 24),
-      sessionId: opt.session !== undefined ? parseInt(opt.session, 16) >>> 0 : undefined,
+      password,
+      manifestInterval: int("manifest-interval", DEFAULT_MANIFEST_INTERVAL),
+      sessionId: sessionOpt(),
     },
   };
 }
@@ -216,6 +227,18 @@ function senderSummary(sender: Sender, cfg: Config, frames: number) {
   };
 }
 
+function sessionOpt(): number | undefined {
+  if (opt.session === undefined) return undefined;
+  if (!/^[0-9a-fA-F]{1,8}$/.test(opt.session)) throw new UsageError("--session must be 1 to 8 hexadecimal digits");
+  return parseInt(opt.session, 16) >>> 0;
+}
+
+function ltDecoderOpt(): "gauss" | "peel" {
+  const v = opt["lt-decoder"] ?? "gauss";
+  if (v !== "gauss" && v !== "peel") throw new UsageError("--lt-decoder must be gauss or peel");
+  return v;
+}
+
 function guardOutput(path: string): void {
   if (existsSync(path) && !opt.force) throw new UsageError(`${path} already exists (use --force to overwrite)`);
   mkdirSync(dirname(resolve(path)), { recursive: true });
@@ -236,7 +259,7 @@ async function cmdEncode(): Promise<void> {
 async function cmdRender(): Promise<void> {
   const input = needFile(1, "input file");
   const out = opt.out;
-  if (!out) throw new UsageError("render needs -o <directory | file.y4m | file.mp4>");
+  if (!out) throw new UsageError("render needs -o <directory | file.gif | file.y4m | file.mp4>");
   const { sender, cfg, frames } = await open(input);
   const scale = int("scale", 4);
   const ext = extname(out).toLowerCase();
@@ -276,7 +299,20 @@ async function cmdRender(): Promise<void> {
       spawnSync("rm", [y4mPath]);
       format = ext.slice(1);
     }
+  } else if (ext === ".gif") {
+    guardOutput(out);
+    writeFileSync(
+      out,
+      encodeGif(
+        Array.from({ length: frames }, (_, n) => image(n)),
+        cfg.fps,
+      ),
+    );
+    format = "gif";
   } else {
+    if (existsSync(out) && readdirSync(out).some((f) => /^frame-\d+\.png$/.test(f)) && !opt.force) {
+      throw new UsageError(`${out} already holds rendered frames (use --force to overwrite)`);
+    }
     mkdirSync(out, { recursive: true });
     const width = String(frames - 1).length;
     for (let n = 0; n < frames; n++) writeFileSync(join(out, `frame-${String(n).padStart(Math.max(5, width), "0")}.png`), encodeGrayPng(image(n)));
@@ -299,7 +335,7 @@ async function cmdDecode(): Promise<void> {
   if (!input) throw new UsageError("missing input (.potp stream, PNG directory or video)");
   if (!existsSync(input)) throw new UsageError(`no such file or directory: ${input}`);
   const outDir = opt.out ?? ".";
-  const receiver = new Receiver({ ltDecoder: (opt["lt-decoder"] as "gauss" | "peel") ?? "gauss" });
+  const receiver = new Receiver({ ltDecoder: ltDecoderOpt() });
   let images = 0;
   let decodedImages = 0;
   const t0 = performance.now();
@@ -342,8 +378,8 @@ async function cmdDecode(): Promise<void> {
     return;
   }
   if (st.encrypted) {
-    if (!opt.password) throw new UsageError("this transfer is encrypted; supply --password");
-    if (!(await receiver.unlock(opt.password))) {
+    if (!password) throw new UsageError("this transfer is encrypted; supply --password or set PHOTON_PASSWORD");
+    if (!(await receiver.unlock(password))) {
       emit("Wrong password. No file was written.", { success: false, error: "wrong-password", ...stats });
       process.exitCode = 3;
       return;
@@ -471,7 +507,7 @@ async function cmdSimulate(): Promise<void> {
         channel: { loss },
         seed: seed + i,
         maxFrames: Math.ceil(probe.framesForOnePass * budget) + 8,
-        ltDecoder: (opt["lt-decoder"] as "gauss" | "peel") ?? "gauss",
+        ltDecoder: ltDecoderOpt(),
       }),
     );
   }

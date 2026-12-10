@@ -1,0 +1,422 @@
+[
+ {
+  "scene": "baseline 720p",
+  "decoder": "default (tryHarder+rotate+downscale)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.4,
+  "ms_p95": 2.64,
+  "decoded_frames_per_cpu_second": 416
+ },
+ {
+  "scene": "baseline 720p",
+  "decoder": "fast (all search options off)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.01,
+  "ms_p95": 2.08,
+  "decoded_frames_per_cpu_second": 498
+ },
+ {
+  "scene": "baseline 720p",
+  "decoder": "default without tryHarder",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.13,
+  "ms_p95": 2.2,
+  "decoded_frames_per_cpu_second": 469
+ },
+ {
+  "scene": "baseline 720p",
+  "decoder": "default without tryRotate",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.32,
+  "ms_p95": 2.38,
+  "decoded_frames_per_cpu_second": 432
+ },
+ {
+  "scene": "baseline 720p",
+  "decoder": "default without tryDownscale",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.19,
+  "ms_p95": 2.26,
+  "decoded_frames_per_cpu_second": 457
+ },
+ {
+  "scene": "baseline 720p",
+  "decoder": "default + GlobalHistogram binarizer",
+  "frames": 30,
+  "decoded": 26,
+  "decode_rate": 0.867,
+  "ms_mean": 1.7,
+  "ms_p95": 2.4,
+  "decoded_frames_per_cpu_second": 510
+ },
+ {
+  "scene": "rotated 90 deg",
+  "decoder": "default (tryHarder+rotate+downscale)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.33,
+  "ms_p95": 2.42,
+  "decoded_frames_per_cpu_second": 429
+ },
+ {
+  "scene": "rotated 90 deg",
+  "decoder": "fast (all search options off)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.01,
+  "ms_p95": 2.06,
+  "decoded_frames_per_cpu_second": 498
+ },
+ {
+  "scene": "rotated 90 deg",
+  "decoder": "default without tryHarder",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.11,
+  "ms_p95": 2.19,
+  "decoded_frames_per_cpu_second": 474
+ },
+ {
+  "scene": "rotated 90 deg",
+  "decoder": "default without tryRotate",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.29,
+  "ms_p95": 2.37,
+  "decoded_frames_per_cpu_second": 436
+ },
+ {
+  "scene": "rotated 90 deg",
+  "decoder": "default without tryDownscale",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.17,
+  "ms_p95": 2.24,
+  "decoded_frames_per_cpu_second": 460
+ },
+ {
+  "scene": "rotated 90 deg",
+  "decoder": "default + GlobalHistogram binarizer",
+  "frames": 30,
+  "decoded": 25,
+  "decode_rate": 0.833,
+  "ms_mean": 1.65,
+  "ms_p95": 2.19,
+  "decoded_frames_per_cpu_second": 507
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg (corners cut off by the frame)",
+  "decoder": "default (tryHarder+rotate+downscale)",
+  "frames": 30,
+  "decoded": 0,
+  "decode_rate": 0,
+  "ms_mean": 2.28,
+  "ms_p95": 2.38,
+  "decoded_frames_per_cpu_second": 0
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg (corners cut off by the frame)",
+  "decoder": "fast (all search options off)",
+  "frames": 30,
+  "decoded": 0,
+  "decode_rate": 0,
+  "ms_mean": 1.77,
+  "ms_p95": 1.85,
+  "decoded_frames_per_cpu_second": 0
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg (corners cut off by the frame)",
+  "decoder": "default without tryHarder",
+  "frames": 30,
+  "decoded": 0,
+  "decode_rate": 0,
+  "ms_mean": 2.03,
+  "ms_p95": 2.08,
+  "decoded_frames_per_cpu_second": 0
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg (corners cut off by the frame)",
+  "decoder": "default without tryRotate",
+  "frames": 30,
+  "decoded": 0,
+  "decode_rate": 0,
+  "ms_mean": 2.25,
+  "ms_p95": 2.33,
+  "decoded_frames_per_cpu_second": 0
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg (corners cut off by the frame)",
+  "decoder": "default without tryDownscale",
+  "frames": 30,
+  "decoded": 0,
+  "decode_rate": 0,
+  "ms_mean": 1.98,
+  "ms_p95": 2.07,
+  "decoded_frames_per_cpu_second": 0
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg (corners cut off by the frame)",
+  "decoder": "default + GlobalHistogram binarizer",
+  "frames": 30,
+  "decoded": 0,
+  "decode_rate": 0,
+  "ms_mean": 1.35,
+  "ms_p95": 1.44,
+  "decoded_frames_per_cpu_second": 0
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",
+  "decoder": "default (tryHarder+rotate+downscale)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.59,
+  "ms_p95": 2.75,
+  "decoded_frames_per_cpu_second": 386
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",
+  "decoder": "fast (all search options off)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.14,
+  "ms_p95": 2.23,
+  "decoded_frames_per_cpu_second": 468
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",
+  "decoder": "default without tryHarder",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.24,
+  "ms_p95": 2.32,
+  "decoded_frames_per_cpu_second": 447
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",
+  "decoder": "default without tryRotate",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.54,
+  "ms_p95": 2.65,
+  "decoded_frames_per_cpu_second": 394
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",
+  "decoder": "default without tryDownscale",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.42,
+  "ms_p95": 2.55,
+  "decoded_frames_per_cpu_second": 413
+ },
+ {
+  "scene": "rotated 30 deg + yaw 25 deg, whole code in view (fills 58%)",
+  "decoder": "default + GlobalHistogram binarizer",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 1.48,
+  "ms_p95": 1.52,
+  "decoded_frames_per_cpu_second": 677
+ },
+ {
+  "scene": "defocus sigma 1.5 px",
+  "decoder": "default (tryHarder+rotate+downscale)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.33,
+  "ms_p95": 2.4,
+  "decoded_frames_per_cpu_second": 429
+ },
+ {
+  "scene": "defocus sigma 1.5 px",
+  "decoder": "fast (all search options off)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 1.99,
+  "ms_p95": 2.05,
+  "decoded_frames_per_cpu_second": 502
+ },
+ {
+  "scene": "defocus sigma 1.5 px",
+  "decoder": "default without tryHarder",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.1,
+  "ms_p95": 2.16,
+  "decoded_frames_per_cpu_second": 475
+ },
+ {
+  "scene": "defocus sigma 1.5 px",
+  "decoder": "default without tryRotate",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.29,
+  "ms_p95": 2.36,
+  "decoded_frames_per_cpu_second": 436
+ },
+ {
+  "scene": "defocus sigma 1.5 px",
+  "decoder": "default without tryDownscale",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.18,
+  "ms_p95": 2.25,
+  "decoded_frames_per_cpu_second": 460
+ },
+ {
+  "scene": "defocus sigma 1.5 px",
+  "decoder": "default + GlobalHistogram binarizer",
+  "frames": 30,
+  "decoded": 24,
+  "decode_rate": 0.8,
+  "ms_mean": 1.66,
+  "ms_p95": 2.37,
+  "decoded_frames_per_cpu_second": 483
+ },
+ {
+  "scene": "dark, low contrast",
+  "decoder": "default (tryHarder+rotate+downscale)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.37,
+  "ms_p95": 2.47,
+  "decoded_frames_per_cpu_second": 422
+ },
+ {
+  "scene": "dark, low contrast",
+  "decoder": "fast (all search options off)",
+  "frames": 30,
+  "decoded": 29,
+  "decode_rate": 0.967,
+  "ms_mean": 2,
+  "ms_p95": 2.07,
+  "decoded_frames_per_cpu_second": 484
+ },
+ {
+  "scene": "dark, low contrast",
+  "decoder": "default without tryHarder",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.14,
+  "ms_p95": 2.22,
+  "decoded_frames_per_cpu_second": 468
+ },
+ {
+  "scene": "dark, low contrast",
+  "decoder": "default without tryRotate",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.32,
+  "ms_p95": 2.39,
+  "decoded_frames_per_cpu_second": 431
+ },
+ {
+  "scene": "dark, low contrast",
+  "decoder": "default without tryDownscale",
+  "frames": 30,
+  "decoded": 29,
+  "decode_rate": 0.967,
+  "ms_mean": 2.19,
+  "ms_p95": 2.27,
+  "decoded_frames_per_cpu_second": 441
+ },
+ {
+  "scene": "dark, low contrast",
+  "decoder": "default + GlobalHistogram binarizer",
+  "frames": 30,
+  "decoded": 25,
+  "decode_rate": 0.833,
+  "ms_mean": 1.62,
+  "ms_p95": 2.06,
+  "decoded_frames_per_cpu_second": 513
+ },
+ {
+  "scene": "uneven: far (fills 45%), 1080p",
+  "decoder": "default (tryHarder+rotate+downscale)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 5.93,
+  "ms_p95": 6.18,
+  "decoded_frames_per_cpu_second": 169
+ },
+ {
+  "scene": "uneven: far (fills 45%), 1080p",
+  "decoder": "fast (all search options off)",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 4.21,
+  "ms_p95": 4.28,
+  "decoded_frames_per_cpu_second": 238
+ },
+ {
+  "scene": "uneven: far (fills 45%), 1080p",
+  "decoder": "default without tryHarder",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 4.51,
+  "ms_p95": 4.61,
+  "decoded_frames_per_cpu_second": 222
+ },
+ {
+  "scene": "uneven: far (fills 45%), 1080p",
+  "decoder": "default without tryRotate",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 5.87,
+  "ms_p95": 6.1,
+  "decoded_frames_per_cpu_second": 170
+ },
+ {
+  "scene": "uneven: far (fills 45%), 1080p",
+  "decoder": "default without tryDownscale",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 5.57,
+  "ms_p95": 5.8,
+  "decoded_frames_per_cpu_second": 179
+ },
+ {
+  "scene": "uneven: far (fills 45%), 1080p",
+  "decoder": "default + GlobalHistogram binarizer",
+  "frames": 30,
+  "decoded": 30,
+  "decode_rate": 1,
+  "ms_mean": 2.8,
+  "ms_p95": 2.82,
+  "decoded_frames_per_cpu_second": 358
+ }
+]

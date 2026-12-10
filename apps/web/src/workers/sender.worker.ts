@@ -22,8 +22,9 @@ self.onmessage = async (ev: MessageEvent<SenderRequest>) => {
         // Several files travel as one stored (uncompressed) ZIP; the pipeline compresses the whole bundle once.
         const entries: Record<string, [Uint8Array, { level: 0 }]> = {};
         for (const f of msg.files) {
-          let n = f.name.replace(/[\\/]/g, "_") || "file";
-          for (let i = 1; n in entries; i++) n = `${i}-${f.name}`;
+          const base = f.name.replace(/[\\/]/g, "_") || "file";
+          let n = base;
+          for (let i = 1; n in entries; i++) n = `${i}-${base}`;
           entries[n] = [new Uint8Array(f.bytes), { level: 0 }];
         }
         bytes = zipSync(entries);

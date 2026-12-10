@@ -1,0 +1,5 @@
+qr,qr_byte_capacity,binary_packet_bytes,base45_packet_bytes,base45_vs_binary,binary_file_bytes_per_frame,base45_file_bytes_per_frame
+12-M,287,287,278,0.9686,271,262
+22-L,1003,1003,972,0.9691,987,956
+32-L,1952,1952,1892,0.9693,1936,1876
+40-L,2953,2953,2863,0.9695,2937,2847

@@ -8,6 +8,7 @@ import { chooseCompression } from "./compress.ts";
 import { aesGcmEncrypt, deriveKey, NONCE_META, NONCE_PAYLOAD, randomBytes, randomU32, sha256 } from "./crypto.ts";
 import { fitName, sanitizeFilename, sanitizeMime } from "./filename.ts";
 import {
+  DEFAULT_MANIFEST_INTERVAL,
   COMPRESSION_DEFLATE,
   COMPRESSION_NONE,
   DATA_OVERHEAD,
@@ -22,6 +23,7 @@ import {
 } from "./limits.ts";
 import { encodeDataPacket, encodeManifest, encodeMeta, manifestAad, type KdfParams, type Manifest, type TransportName } from "./packet.ts";
 import { makePlan, type BlockPlan } from "./plan.ts";
+import { fmix32 } from "./prng.ts";
 
 export interface SenderOptions {
   name: string;
@@ -38,7 +40,7 @@ export interface SenderOptions {
   manifestInterval?: number;
   /** Fixed session id for reproducible output; random when omitted. */
   sessionId?: number;
-  /** Fixed salt for reproducible test vectors only. */
+  /** Fixed salt for reproducible test vectors only. Never reuse a salt with the same password: the AES-GCM nonces are fixed, so key reuse breaks confidentiality. */
   salt?: Uint8Array;
   /** Largest packet the optical frame can carry; the manifest is made to fit. Defaults to symbolSize + 16. */
   maxPacketBytes?: number;
@@ -163,9 +165,13 @@ export class Sender {
       block = this.blockOf(g);
       esi = g - this.plan.blockStart[block]!;
     } else {
+      // Repair rounds: each round sends one new repair symbol for every block. The starting
+      // block rotates pseudo-randomly per round so that a periodic capture pattern cannot
+      // starve one block (see DEFAULT_MANIFEST_INTERVAL for the same concern).
       const r = d - total;
-      block = r % Z;
-      esi = this.plan.blockK[block]! + Math.floor(r / Z);
+      const round = Math.floor(r / Z);
+      block = ((r % Z) + (fmix32(round) % Z)) % Z;
+      esi = this.plan.blockK[block]! + round;
     }
     const K = this.plan.blockK[block]!;
     return { index: n, kind: esi < K ? "source" : "repair", block, esi, bytes: this.dataPacket(block, esi) };
@@ -195,7 +201,7 @@ export async function createSender(file: Uint8Array, opts: SenderOptions): Promi
   const transport = opts.transport ?? "rlf";
   const symbolSize = opts.symbolSize;
   const maxBlockSymbols = opts.maxBlockSymbols ?? 1024;
-  const manifestInterval = opts.manifestInterval ?? 24;
+  const manifestInterval = opts.manifestInterval ?? DEFAULT_MANIFEST_INTERVAL;
   if (!Number.isInteger(manifestInterval) || manifestInterval < 2) {
     throw new SenderConfigError("manifestInterval must be an integer >= 2");
   }

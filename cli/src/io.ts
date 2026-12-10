@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join } from "node:path";
 import { concatBytes, readU16, writeU16 } from "@photon/core";
 import { grayToRgba, type RgbaImage } from "@photon/qr";
-import { decodePng, parseY4m } from "@photon/sim";
+import { decodeGif, decodePng, parseY4m } from "@photon/sim";
 
 /** ".potp" packet stream: "POTPS1\n" then repeated (u16 big-endian length, packet bytes). */
 const STREAM_MAGIC = new TextEncoder().encode("POTPS1\n");
@@ -41,7 +41,7 @@ export function hasFfmpeg(): boolean {
   return spawnSync("ffmpeg", ["-version"], { stdio: "ignore" }).status === 0;
 }
 
-/** Yields camera/display images from a directory of PNGs, a .y4m file, or (via ffmpeg) any other video. */
+/** Yields camera/display images from a directory of PNGs, an animated .gif, a .y4m file, or (via ffmpeg) any other video. */
 export function* imagesFrom(path: string): Generator<RgbaImage> {
   if (!existsSync(path)) throw new Error(`no such file or directory: ${path}`);
   if (statSync(path).isDirectory()) {
@@ -55,6 +55,10 @@ export function* imagesFrom(path: string): Generator<RgbaImage> {
   const ext = extname(path).toLowerCase();
   if (ext === ".png") {
     yield decodePng(readFileSync(path));
+    return;
+  }
+  if (ext === ".gif") {
+    for (const f of decodeGif(readFileSync(path)).frames) yield grayToRgba(f);
     return;
   }
   let y4m: Uint8Array;

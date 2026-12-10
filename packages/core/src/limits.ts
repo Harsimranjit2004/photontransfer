@@ -38,6 +38,14 @@ export const MIN_KDF_ITERATIONS = 100_000;
 export const MAX_KDF_ITERATIONS = 10_000_000;
 export const DEFAULT_KDF_ITERATIONS = 600_000;
 
+/**
+ * Sender default: one manifest every this many frames. Prime on purpose. When the display
+ * runs faster than the camera can sample cleanly, the frames that are captured intact follow
+ * a short repeating pattern (period 2 to 6 for common rate ratios); a composite interval such
+ * as 24 can put every manifest on a frame the camera never sees whole.
+ */
+export const DEFAULT_MANIFEST_INTERVAL = 23;
+
 /** Limits a receiver enforces before allocating anything. All are configurable. */
 export interface ReceiverLimits {
   /** Largest transfer payload (post compression/encryption) accepted. */
@@ -50,7 +58,16 @@ export interface ReceiverLimits {
   maxPendingBytes: number;
   /** Distinct sessions tracked at once. */
   maxSessions: number;
+  /**
+   * Ceiling on the working memory the block decoders may need for a session (symbol storage
+   * plus elimination matrices), computed from the manifest before anything is allocated.
+   * When omitted it defaults to four times `maxTransferBytes`, with a floor of 32 MiB.
+   */
+  maxDecoderBytes?: number;
 }
+
+/** Largest MANIFEST packet a receiver accepts (the same ceiling as a DATA packet). */
+export const MAX_MANIFEST_BYTES = 4096 + 16;
 
 export const DEFAULT_LIMITS: ReceiverLimits = {
   maxTransferBytes: 64 * 1024 * 1024,

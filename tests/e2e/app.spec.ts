@@ -36,6 +36,10 @@ test("send flow: select, review, transmit, pause, resume, stop", async ({ page }
   await page.waitForTimeout(400);
   expect((await canvas.screenshot()).equals(a)).toBe(false);
 
+  // Elapsed time advances while live, and nothing is drawn over the code.
+  await expect.poll(async () => parseFloat((await page.getByTestId("send-elapsed").textContent()) ?? "0")).toBeGreaterThan(0.5);
+  await expect(page.getByTestId("stage").getByRole("button")).toHaveCount(0);
+
   await page.getByRole("button", { name: "Pause" }).first().click();
   await expect(page.getByTestId("send-state")).toHaveText("PAUSED");
   const paused = Number(await frames.textContent());
