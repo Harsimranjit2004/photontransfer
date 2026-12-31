@@ -18,7 +18,9 @@ import {
   FLAG_ENCRYPTED,
   GCM_TAG_LEN,
   KDF_PBKDF2_SHA256,
+  MAX_KDF_ITERATIONS,
   MAX_NAME_BYTES,
+  MIN_KDF_ITERATIONS,
   SALT_LEN,
 } from "./limits.ts";
 import { encodeDataPacket, encodeManifest, encodeMeta, manifestAad, type KdfParams, type Manifest, type TransportName } from "./packet.ts";
@@ -222,10 +224,16 @@ export async function createSender(file: Uint8Array, opts: SenderOptions): Promi
   const encrypted = opts.password !== undefined && opts.password.length > 0;
   let kdf: KdfParams | undefined;
   if (encrypted) {
+    const iterations = opts.kdfIterations ?? DEFAULT_KDF_ITERATIONS;
+    // Reject out-of-range cost before deriving: the manifest encoder would reject it
+    // anyway, but only after PBKDF2 has already run for the requested iterations.
+    if (!Number.isInteger(iterations) || iterations < MIN_KDF_ITERATIONS || iterations > MAX_KDF_ITERATIONS) {
+      throw new SenderConfigError(`kdfIterations must be an integer between ${MIN_KDF_ITERATIONS} and ${MAX_KDF_ITERATIONS}`);
+    }
     flags |= FLAG_ENCRYPTED;
     kdf = {
       kdf: KDF_PBKDF2_SHA256,
-      iterations: opts.kdfIterations ?? DEFAULT_KDF_ITERATIONS,
+      iterations,
       salt: opts.salt ?? randomBytes(SALT_LEN),
     };
   }
